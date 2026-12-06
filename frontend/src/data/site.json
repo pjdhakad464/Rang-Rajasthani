@@ -1,0 +1,46 @@
+{
+  "siteName": "Rang Rajasthani",
+  "tagline": "The Colors of Rajasthan — Knowledge, Enterprise, Governance & Culture",
+  "baseUrl": "https://rangrajasthani.org",
+  "contact": {
+    "email": "[TO BE CONFIRMED: contact@rangrajasthani.org]",
+    "phone": "[TO BE CONFIRMED]",
+    "location": "Jaipur, Rajasthan [FULL ADDRESS TO BE CONFIRMED]"
+  },
+  "legalStatus": "[LEGAL STATUS PLACEHOLDER: Registration type (NGO / Trust / Section 8 Company) and registration number to be confirmed before publishing]",
+  "sisterOrg": {
+    "name": "Live Sach",
+    "url": "https://livesach.com",
+    "description": "Rang Rajasthani is a community-first social initiative operating alongside Live Sach, our sister news and media organization."
+  },
+  "socials": [
+    {
+      "platform": "YouTube",
+      "handle": "[CONFIRM YOUTUBE HANDLE BEFORE LAUNCH]",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "platform": "Instagram",
+      "handle": "[CONFIRM INSTAGRAM HANDLE BEFORE LAUNCH]",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "platform": "Facebook",
+      "handle": "[CONFIRM FACEBOOK PAGE BEFORE LAUNCH]",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "platform": "X (Twitter)",
+      "handle": "[CONFIRM X HANDLE BEFORE LAUNCH]",
+      "url": "",
+      "status": "pending"
+    }
+  ],
+  "forms": {
+    "endpoint": "/api/submit",
+    "staticFallbackNotice": "Local mode saves submissions to backend/submissions/. For Vercel/Netlify production, set forms.endpoint to your Render backend URL (e.g. https://rang-rajasthani-api.onrender.com/api/submit)."
+  }
+}

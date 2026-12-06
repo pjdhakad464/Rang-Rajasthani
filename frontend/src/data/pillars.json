@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gyaan-rang",
+    "name": "Gyaan Rang",
+    "meaning": "The color of knowledge",
+    "subtitle": "Digital marketing and hands-on journalism training for rural youth and students",
+    "href": "/gyaan-rang.html",
+    "ctaHref": "/get-involved.html?tab=student",
+    "ctaLabel": "Apply for Training",
+    "colorKey": "pink",
+    "accentHex": "#C2185B",
+    "icon": "book-mic"
+  },
+  {
+    "id": "vyapaar-rang",
+    "name": "Vyapaar Rang",
+    "meaning": "The color of enterprise",
+    "subtitle": "Local business and MSME promotion, plus ODOP-style district product policy spotlights",
+    "href": "/vyapaar-rang.html",
+    "ctaHref": "/get-involved.html?tab=vendor",
+    "ctaLabel": "Feature Your Business",
+    "colorKey": "marigold",
+    "accentHex": "#F9A825",
+    "icon": "storefront"
+  },
+  {
+    "id": "niyam-rang",
+    "name": "Niyam Rang",
+    "meaning": "The color of governance",
+    "subtitle": "Plain-language awareness on government schemes, welfare eligibility, and the Constitution",
+    "href": "/niyam-rang.html",
+    "ctaHref": "/resources.html",
+    "ctaLabel": "Explore Civic Guides",
+    "colorKey": "indigo",
+    "accentHex": "#1A3A6B",
+    "icon": "scales"
+  },
+  {
+    "id": "sanskar-rang",
+    "name": "Sanskar Rang",
+    "meaning": "The color of culture & values",
+    "subtitle": "Rajasthani heritage, community trust, and sustainable CSR & institutional partnerships",
+    "href": "/sanskar-rang.html",
+    "ctaHref": "/get-involved.html?tab=partner",
+    "ctaLabel": "Partner With Us",
+    "colorKey": "terracotta",
+    "accentHex": "#C86D44",
+    "icon": "lotus"
+  }
+]

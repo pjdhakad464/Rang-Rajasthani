@@ -1,0 +1,14 @@
+{
+  "name": "rang-rajasthani",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rang Rajasthani community initiative website — Frontend (Vercel/Netlify), Backend (Render), Database (Supabase/Neon).",
+  "scripts": {
+    "build": "node frontend/build.js",
+    "start": "node -e \"process.env.SERVE_FRONTEND='true'; require('./backend/server').createApiServer().listen(process.env.PORT||4321, ()=>console.log('Rang Rajasthani local preview at http://localhost:'+(process.env.PORT||4321)))\"",
+    "start:backend": "node backend/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

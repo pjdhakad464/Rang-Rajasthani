@@ -1,0 +1,273 @@
+<!-- META {
+  "title": "Get Involved & Apply — Students, Vendors, Volunteers & Partners | Rang Rajasthani",
+  "description": "Apply for Gyaan Rang student training, feature a local business under Vyapaar Rang, volunteer across Rajasthan, or partner via Sanskar Rang.",
+  "nav": "get-involved",
+  "accent": "#1A3A6B"
+} -->
+{{HEAD}}
+<body>
+{{HEADER}}
+
+<main id="main-content">
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Participate Across the Four Rangs</span>
+      <h1>Get Involved &amp; Apply</h1>
+      <p class="page-banner__subtitle">
+        Choose the form that matches how you want to connect with Rang Rajasthani. Every form is designed to submit cleanly even on basic mobile connections.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="form-tabs" role="tablist" aria-label="Application and inquiry forms">
+        <button class="tab-btn" type="button" role="tab" data-tab="student" aria-selected="true" aria-controls="panel-student" id="tab-student">
+          <strong>1. Student Training</strong>
+          <span>Gyaan Rang &middot; Digital Marketing &amp; Journalism</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="vendor" aria-selected="false" aria-controls="panel-vendor" id="tab-vendor">
+          <strong>2. Vendor / MSME</strong>
+          <span>Vyapaar Rang &middot; Feature Your Local Business</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="volunteer" aria-selected="false" aria-controls="panel-volunteer" id="tab-volunteer">
+          <strong>3. Volunteer</strong>
+          <span>District Outreach, Training &amp; Civic Guides</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="partner" aria-selected="false" aria-controls="panel-partner" id="tab-partner">
+          <strong>4. Partner / CSR</strong>
+          <span>Sanskar Rang &middot; Sponsorships &amp; Institutional</span>
+        </button>
+      </div>
+
+      <!-- (a) Student Training Form -->
+      <div class="tab-panel" id="panel-student" role="tabpanel" aria-labelledby="tab-student" data-panel="student">
+        <form class="rang-form" data-rang-form="student_training" data-endpoint="{{FORM_ENDPOINT}}">
+          <div class="page-banner__meta">
+            <span class="pillar-pill pillar-pill--pink">Gyaan Rang</span>
+            <span class="field-hint">The color of knowledge</span>
+          </div>
+          <h2>Student &amp; Youth Training Application</h2>
+          <p class="field-hint">For rural youth and students interested in digital marketing, reporting, writing, and media literacy.</p>
+
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="st-name">Full Name *</label>
+              <input id="st-name" name="fullName" type="text" required placeholder="e.g. Asha Sharma">
+            </div>
+            <div class="field">
+              <label for="st-phone">Mobile / WhatsApp Number *</label>
+              <input id="st-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number">
+            </div>
+            <div class="field">
+              <label for="st-district">District &amp; Village / Town *</label>
+              <input id="st-district" name="location" type="text" required placeholder="e.g. Bassi, Jaipur">
+            </div>
+            <div class="field">
+              <label for="st-education">Current Education / Background *</label>
+              <select id="st-education" name="education" required>
+                <option value="">Select one</option>
+                <option value="School (10th-12th)">School (10th&ndash;12th)</option>
+                <option value="College / Undergraduate">College / Undergraduate</option>
+                <option value="Graduate / Job Seeker">Graduate / Job Seeker</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="st-track">Preferred Learning Track *</label>
+              <select id="st-track" name="track" required>
+                <option value="">Select track</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="Journalism & Reporting">Journalism &amp; Local Reporting</option>
+                <option value="Both Tracks">Both Digital Marketing &amp; Journalism</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="st-language">Preferred Language *</label>
+              <select id="st-language" name="language" required>
+                <option value="Hindi">Hindi</option>
+                <option value="English">English</option>
+                <option value="Both Hindi & English">Both Hindi &amp; English</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="st-goal">Why do you want to join Gyaan Rang?</label>
+              <textarea id="st-goal" name="message" placeholder="Tell us briefly what you hope to learn or build..."></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn--pink" type="submit">Submit Student Application</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- (b) Vendor / MSME Form -->
+      <div class="tab-panel" id="panel-vendor" role="tabpanel" aria-labelledby="tab-vendor" data-panel="vendor" hidden>
+        <form class="rang-form" data-rang-form="vendor_msme" data-endpoint="{{FORM_ENDPOINT}}">
+          <div class="page-banner__meta">
+            <span class="pillar-pill pillar-pill--marigold">Vyapaar Rang</span>
+            <span class="field-hint">The color of enterprise</span>
+          </div>
+          <h2>Vendor &amp; MSME Spotlight Application</h2>
+          <p class="field-hint">For local vendors, artisans, and small businesses in Rajasthan wanting product promotion or ODOP/MSME guidance.</p>
+
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="vn-business">Business / Shop / Craft Name *</label>
+              <input id="vn-business" name="businessName" type="text" required placeholder="e.g. Marwar Blue Pottery Collective">
+            </div>
+            <div class="field">
+              <label for="vn-owner">Owner / Contact Person *</label>
+              <input id="vn-owner" name="fullName" type="text" required placeholder="Your full name">
+            </div>
+            <div class="field">
+              <label for="vn-phone">Phone / WhatsApp Number *</label>
+              <input id="vn-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number">
+            </div>
+            <div class="field">
+              <label for="vn-district">District &amp; Block *</label>
+              <input id="vn-district" name="location" type="text" required placeholder="e.g. Sanganer, Jaipur">
+            </div>
+            <div class="field">
+              <label for="vn-category">Product / Business Category *</label>
+              <select id="vn-category" name="category" required>
+                <option value="">Select category</option>
+                <option value="Handicrafts & Artisans">Handicrafts &amp; Artisans (ODOP)</option>
+                <option value="Textiles & Handloom">Textiles &amp; Handloom</option>
+                <option value="Local Food & Agri Products">Local Food &amp; Agri Products</option>
+                <option value="Retail / Service MSME">Retail / Local Service MSME</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vn-udyam">Udyam / Registration Status</label>
+              <select id="vn-udyam" name="registrationStatus">
+                <option value="Registered (Udyam/GST)">Registered (Udyam / GST)</option>
+                <option value="Not yet registered">Not yet registered &mdash; want guidance</option>
+                <option value="Unsure">Not sure</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="vn-details">What do you make or sell, and what support helps most? *</label>
+              <textarea id="vn-details" name="message" required placeholder="Describe your products, years active, and whether you want a video spotlight or ODOP/scheme guidance..."></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn--marigold" type="submit">Submit Vendor / MSME Request</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- (c) Volunteer Form -->
+      <div class="tab-panel" id="panel-volunteer" role="tabpanel" aria-labelledby="tab-volunteer" data-panel="volunteer" hidden>
+        <form class="rang-form" data-rang-form="volunteer" data-endpoint="{{FORM_ENDPOINT}}">
+          <div class="page-banner__meta">
+            <span class="pillar-pill pillar-pill--indigo">Community Volunteers</span>
+            <span class="field-hint">All Four Rangs</span>
+          </div>
+          <h2>Volunteer Sign-Up</h2>
+          <p class="field-hint">Help organize workshops, translate plain-language Niyam Rang guides, or coordinate local vendor outreach.</p>
+
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="vl-name">Full Name *</label>
+              <input id="vl-name" name="fullName" type="text" required placeholder="Your full name">
+            </div>
+            <div class="field">
+              <label for="vl-phone">Phone / WhatsApp Number *</label>
+              <input id="vl-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number">
+            </div>
+            <div class="field">
+              <label for="vl-email">Email Address</label>
+              <input id="vl-email" name="email" type="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="vl-district">District / City *</label>
+              <input id="vl-district" name="location" type="text" required placeholder="e.g. Sikar / Kota / Udaipur">
+            </div>
+            <div class="field">
+              <label for="vl-pillar">Which Rang would you like to support? *</label>
+              <select id="vl-pillar" name="preferredPillar" required>
+                <option value="">Select pillar</option>
+                <option value="Gyaan Rang">Gyaan Rang (Training &amp; Mentorship)</option>
+                <option value="Vyapaar Rang">Vyapaar Rang (Vendor &amp; MSME Outreach)</option>
+                <option value="Niyam Rang">Niyam Rang (Civic &amp; Scheme Explainers)</option>
+                <option value="Sanskar Rang">Sanskar Rang (Culture &amp; Community Events)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vl-hours">Weekly Availability *</label>
+              <select id="vl-hours" name="availability" required>
+                <option value="2-4 hours/week">2&ndash;4 hours / week</option>
+                <option value="5-8 hours/week">5&ndash;8 hours / week</option>
+                <option value="Event / Weekend only">Weekends or specific events only</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="vl-skills">Relevant Skills or Experience</label>
+              <textarea id="vl-skills" name="message" placeholder="Teaching, Hindi/English writing, video editing, community organizing, legal/scheme research..."></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn--primary" type="submit">Submit Volunteer Sign-Up</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- (d) Partner / Sponsor / CSR Form -->
+      <div class="tab-panel" id="panel-partner" role="tabpanel" aria-labelledby="tab-partner" data-panel="partner" hidden>
+        <form class="rang-form" data-rang-form="partner_csr" data-endpoint="{{FORM_ENDPOINT}}">
+          <div class="page-banner__meta">
+            <span class="pillar-pill pillar-pill--terracotta">Sanskar Rang</span>
+            <span class="field-hint">The color of culture &amp; values</span>
+          </div>
+          <h2>Partners, Sponsors &amp; CSR Inquiry</h2>
+          <p class="field-hint">For institutions, CSR teams, foundations, and values-aligned sponsors looking to support sustainable grassroots programs.</p>
+
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="pt-org">Organization / Company Name *</label>
+              <input id="pt-org" name="organization" type="text" required placeholder="Organization name">
+            </div>
+            <div class="field">
+              <label for="pt-name">Contact Person &amp; Role *</label>
+              <input id="pt-name" name="fullName" type="text" required placeholder="Name and designation">
+            </div>
+            <div class="field">
+              <label for="pt-email">Work Email *</label>
+              <input id="pt-email" name="email" type="email" required placeholder="name@organization.org">
+            </div>
+            <div class="field">
+              <label for="pt-phone">Phone Number *</label>
+              <input id="pt-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="Contact number">
+            </div>
+            <div class="field">
+              <label for="pt-type">Partnership Type *</label>
+              <select id="pt-type" name="partnershipType" required>
+                <option value="">Select partnership type</option>
+                <option value="CSR Grant / District Program">CSR Grant / District Program</option>
+                <option value="Training Cohort Sponsorship">Training Cohort Sponsorship (Gyaan Rang)</option>
+                <option value="MSME / Cultural Event Sponsorship">MSME or Cultural Event Sponsorship</option>
+                <option value="Academic / Institutional Collaboration">Academic / Institutional Collaboration</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pt-location">Target Geography</label>
+              <input id="pt-location" name="location" type="text" placeholder="Specific district(s) or Pan-Rajasthan">
+            </div>
+            <div class="field field--full">
+              <label for="pt-notes">Program Goals &amp; Collaboration Notes *</label>
+              <textarea id="pt-notes" name="message" required placeholder="Share your focus areas, timeline, and any compliance requirements..."></textarea>
+            </div>
+          </div>
+
+          <p class="field-hint">Note: {{LEGAL_STATUS}}</p>
+          <button class="btn btn--terracotta" type="submit">Submit Partnership Inquiry</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}

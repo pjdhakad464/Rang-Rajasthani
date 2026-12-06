@@ -1,0 +1,6 @@
+frontend/dist/
+backend/node_modules/
+backend/submissions/
+node_modules/
+.env
+.DS_Store
