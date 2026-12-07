@@ -1,9 +1,9 @@
 -- Rang Rajasthani Database Schema
 -- Compatible with both Supabase (Postgres) and Neon (Serverless Postgres).
--- Run this once in the Supabase SQL Editor or Neon SQL Editor.
+-- Applied via Supabase MCP migration `create_submissions_table`.
 
-CREATE TABLE IF NOT EXISTS submissions (
-  id BIGSERIAL PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS public.submissions (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   reference_id TEXT NOT NULL UNIQUE,
   form_type TEXT NOT NULL CHECK (
     form_type IN ('student_training', 'vendor_msme', 'volunteer', 'partner_csr', 'contact')
@@ -17,11 +17,12 @@ CREATE TABLE IF NOT EXISTS submissions (
 );
 
 CREATE INDEX IF NOT EXISTS idx_submissions_form_type_created
-  ON submissions (form_type, created_at DESC);
+  ON public.submissions (form_type, created_at DESC);
 
 CREATE INDEX IF NOT EXISTS idx_submissions_status
-  ON submissions (status);
+  ON public.submissions (status);
 
--- If using Supabase: enable Row Level Security so public anon key cannot read/list private applicant data.
--- Backend uses DATABASE_URL or SUPABASE_SERVICE_ROLE_KEY on Render to insert securely.
-ALTER TABLE submissions ENABLE ROW LEVEL SECURITY;
+-- Row Level Security enabled with no anon/authenticated policies:
+-- public client keys cannot read/list private applicant submissions.
+-- Render backend connects via DATABASE_URL (or SUPABASE_SERVICE_ROLE_KEY) to insert securely.
+ALTER TABLE public.submissions ENABLE ROW LEVEL SECURITY;
