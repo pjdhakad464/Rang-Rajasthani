@@ -124,10 +124,13 @@ function build() {
       .replaceAll('{{THEME_ACCENT}}', escapeHtml(meta.accent || '#1A3A6B'));
 
     const activeKey = meta.nav || '';
-    const headerHtml = headerTpl
-      .replace(/data-nav="([^"]+)"/g, (_, key) => {
-        return key === activeKey ? `data-nav="${key}" aria-current="page" class="is-active"` : `data-nav="${key}"`;
-      });
+    const headerHtml = headerTpl.replace(/<a\b[^>]*data-nav="([^"]+)"[^>]*>/g, (tag, key) => {
+      if (key !== activeKey) return tag;
+      if (/\bclass="([^"]*)"/.test(tag)) {
+        return tag.replace(/\bclass="([^"]*)"/, 'class="$1 is-active" aria-current="page"');
+      }
+      return tag.replace(`data-nav="${key}"`, `data-nav="${key}" aria-current="page" class="is-active"`);
+    });
 
     const footerHtml = footerTpl
       .replaceAll('{{LEGAL_STATUS}}', escapeHtml(site.legalStatus))
