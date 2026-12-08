@@ -149,14 +149,17 @@ async function persistSubmission(record) {
 
   if (mode === 'supabase-rest') {
     const base = SUPABASE_URL.replace(/\/+$/, '');
+    const headers = {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_SERVICE_ROLE_KEY,
+      Prefer: 'return=minimal'
+    };
+    if (!SUPABASE_SERVICE_ROLE_KEY.startsWith('sb_secret_')) {
+      headers.Authorization = `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`;
+    }
     const resp = await fetch(`${base}/rest/v1/submissions`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-        Prefer: 'return=minimal'
-      },
+      headers,
       body: JSON.stringify({
         reference_id: record.referenceId,
         form_type: record.formType,
