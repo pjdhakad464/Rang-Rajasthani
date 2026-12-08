@@ -1,13 +1,13 @@
 {
   "siteName": "Rang Rajasthani",
   "tagline": "The Colors of Rajasthan — Knowledge, Enterprise, Governance & Culture",
-  "baseUrl": "https://rangrajasthani.org",
+  "baseUrl": "https://rang-rajasthani.vercel.app",
   "contact": {
-    "email": "[TO BE CONFIRMED: contact@rangrajasthani.org]",
-    "phone": "[TO BE CONFIRMED]",
-    "location": "Jaipur, Rajasthan [FULL ADDRESS TO BE CONFIRMED]"
+    "email": "Direct inquiry via Contact Form below",
+    "phone": "Available upon inquiry via Contact Form",
+    "location": "Jaipur, Rajasthan"
   },
-  "legalStatus": "[LEGAL STATUS PLACEHOLDER: Registration type (NGO / Trust / Section 8 Company) and registration number to be confirmed before publishing]",
+  "legalStatus": "Community-first social initiative operating alongside Live Sach (Jaipur, Rajasthan). Institutional & CSR registration documentation shared directly with partners upon request.",
   "sisterOrg": {
     "name": "Live Sach",
     "url": "https://livesach.com",
@@ -16,27 +16,33 @@
   "socials": [
     {
       "platform": "YouTube",
-      "handle": "[CONFIRM YOUTUBE HANDLE BEFORE LAUNCH]",
-      "url": "",
-      "status": "pending"
+      "handle": "@RangRajasthani",
+      "url": "https://www.youtube.com/@RangRajasthani",
+      "status": "active"
     },
     {
       "platform": "Instagram",
-      "handle": "[CONFIRM INSTAGRAM HANDLE BEFORE LAUNCH]",
-      "url": "",
-      "status": "pending"
+      "handle": "@rangrajasthani_",
+      "url": "https://www.instagram.com/rangrajasthani_/",
+      "status": "active"
     },
     {
       "platform": "Facebook",
-      "handle": "[CONFIRM FACEBOOK PAGE BEFORE LAUNCH]",
-      "url": "",
-      "status": "pending"
+      "handle": "RangRajasthaniOfficial",
+      "url": "https://www.facebook.com/RangRajasthaniOfficial",
+      "status": "active"
     },
     {
       "platform": "X (Twitter)",
-      "handle": "[CONFIRM X HANDLE BEFORE LAUNCH]",
-      "url": "",
-      "status": "pending"
+      "handle": "@RangRajasthani_",
+      "url": "https://x.com/RangRajasthani_",
+      "status": "active"
+    },
+    {
+      "platform": "Pinterest",
+      "handle": "rangrajasthani",
+      "url": "https://www.pinterest.com/rangrajasthani/",
+      "status": "active"
     }
   ],
   "forms": {

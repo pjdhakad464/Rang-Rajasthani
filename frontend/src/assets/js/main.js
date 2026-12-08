@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // 1. Mobile Navigation Drawer
+  // 1. Mobile Navigation Drawer (resets cleanly when resizing to desktop)
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('primary-nav');
   if (toggle && nav) {
@@ -9,6 +9,13 @@
       var expanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!expanded));
       nav.classList.toggle('is-open', !expanded);
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1024 && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
@@ -49,7 +56,7 @@
     });
   }
 
-  // 3. Progressive Form Submission (local /api/submit or Google Apps Script URL)
+  // 3. Progressive Form Submission (Render backend backed by Supabase Postgres)
   var forms = document.querySelectorAll('form[data-rang-form]');
   forms.forEach(function (form) {
     form.addEventListener('submit', async function (event) {
@@ -105,7 +112,7 @@
           statusBox.className = 'form-status form-status--error is-visible';
           statusBox.textContent =
             (err && err.message ? err.message + ' ' : '') +
-            'If running without the backend server, please configure a Google Apps Script endpoint or contact us directly.';
+            'Please try again in a moment or reach us via our official social channels.';
         }
       } finally {
         if (submitBtn) {
@@ -133,22 +140,4 @@
       });
     });
   }
-
-  // 5. Lazy YouTube Embed Facade (saves mobile data until user clicks)
-  var ytButtons = document.querySelectorAll('[data-youtube-load]');
-  ytButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var videoId = btn.getAttribute('data-youtube-load');
-      if (!videoId || videoId === 'PLACEHOLDER') return;
-      var container = btn.closest('.yt-facade');
-      if (!container) return;
-      var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1';
-      iframe.title = btn.getAttribute('data-video-title') || 'Rang Rajasthani Video';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      container.innerHTML = '';
-      container.appendChild(iframe);
-    });
-  });
 })();
