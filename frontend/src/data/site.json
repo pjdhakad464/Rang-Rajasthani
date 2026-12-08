@@ -40,7 +40,7 @@
     }
   ],
   "forms": {
-    "endpoint": "/api/submit",
-    "staticFallbackNotice": "Local mode saves submissions to backend/submissions/. For Vercel/Netlify production, set forms.endpoint to your Render backend URL (e.g. https://rang-rajasthani-api.onrender.com/api/submit)."
+    "endpoint": "https://rang-rajasthani-api.onrender.com/api/submit",
+    "staticFallbackNotice": "Production submissions go to the Render API backed by Supabase Postgres."
   }
 }
