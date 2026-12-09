@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
@@ -96,9 +97,22 @@ function build() {
 
   copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
 
-  const headTpl = fs.readFileSync(path.join(SRC, 'partials', 'head.html'), 'utf8');
+  const cssHash = crypto
+    .createHash('sha256')
+    .update(fs.readFileSync(path.join(DIST, 'assets', 'css', 'style.css')))
+    .digest('hex')
+    .slice(0, 8);
+  const jsHash = crypto
+    .createHash('sha256')
+    .update(fs.readFileSync(path.join(DIST, 'assets', 'js', 'main.js')))
+    .digest('hex')
+    .slice(0, 8);
+
+  const headTpl = fs.readFileSync(path.join(SRC, 'partials', 'head.html'), 'utf8')
+    .replace('assets/css/style.css', `assets/css/style.css?v=${cssHash}`);
   const headerTpl = fs.readFileSync(path.join(SRC, 'partials', 'header.html'), 'utf8');
-  const footerTpl = fs.readFileSync(path.join(SRC, 'partials', 'footer.html'), 'utf8');
+  const footerTpl = fs.readFileSync(path.join(SRC, 'partials', 'footer.html'), 'utf8')
+    .replace('assets/js/main.js', `assets/js/main.js?v=${jsHash}`);
 
   const pagesDir = path.join(SRC, 'pages');
   const pageFiles = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'));

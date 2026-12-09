@@ -547,6 +547,7 @@ p {
 
 .jharokha-card__img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
@@ -570,6 +571,7 @@ p {
 
 .photo-card img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
