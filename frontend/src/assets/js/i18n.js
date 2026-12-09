@@ -62,6 +62,10 @@
       'mosaic.eyebrow': 'Visual Mosaic',
       'mosaic.h2': 'Scenes Across Jaipur & Rajasthan',
       'mosaic.lead': 'A glimpse of Jaipur heritage, craft traditions, youth learning, and community culture.',
+      'gallery.title': 'From the Ground',
+      'spotlights.eyebrow': 'In Focus',
+      'spotlights.h2': 'Community Spotlights',
+      'spotlights.lead': 'Youth learners, regional craft producers, and civic explainers across our Four Rangs.',
 
       'sister.eyebrow': 'Sister Initiative',
       'sister.h2': 'Rang Rajasthani & Live Sach',
@@ -166,6 +170,10 @@
       'mosaic.eyebrow': 'दृश्य झलक',
       'mosaic.h2': 'जयपुर और राजस्थान की झलकियाँ',
       'mosaic.lead': 'जयपुर की विरासत, हस्तशिल्प, युवा प्रशिक्षण और लोक संस्कृति की तस्वीरें।',
+      'gallery.title': 'ज़मीनी तस्वीरें',
+      'spotlights.eyebrow': 'विशेष झलक',
+      'spotlights.h2': 'सामुदायिक स्पॉटलाइट',
+      'spotlights.lead': 'चारों रंगों के अंतर्गत युवा प्रशिक्षु, स्थानीय शिल्पकार और नागरिक मार्गदर्शिकाएं।',
 
       'sister.eyebrow': 'सहयोगी पहल',
       'sister.h2': 'रंग राजस्थानी और लाइव सच',

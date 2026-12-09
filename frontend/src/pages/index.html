@@ -98,39 +98,90 @@
     </div>
   </section>
 
-  <section class="section section--surface">
+  <section class="section section--surface rr-gallery" aria-label="Impact gallery">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow" data-i18n="mosaic.eyebrow">Visual Mosaic</span>
-        <h2 data-i18n="mosaic.h2">Scenes Across Jaipur &amp; Rajasthan</h2>
+        <h2 data-i18n="gallery.title">From the Ground</h2>
         <p data-i18n="mosaic.lead">A glimpse of Jaipur heritage, craft traditions, youth learning, and community culture.</p>
       </div>
 
-      <div class="mosaic-grid">
-        <figure class="mosaic-item">
-          <img class="rr-arch" src="assets/img/mosaic-patrika-480.webp" width="480" height="360" loading="lazy" decoding="async" alt="Patrika Gate Jaipur">
+      <div class="rr-gallery__grid">
+        <figure class="rr-gallery__item">
+          <img class="rr-arch" src="assets/img/mosaic-patrika-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Patrika Gate Jaipur">
           <figcaption>Patrika Gate, Jaipur</figcaption>
         </figure>
-        <figure class="mosaic-item">
-          <img class="rr-arch" src="assets/img/mosaic-gyaan-480.webp" width="480" height="360" loading="lazy" decoding="async" alt="Youth digital workshop">
-          <figcaption data-i18n="rang.gyaan">Gyaan Rang</figcaption>
+        <figure class="rr-gallery__item">
+          <img class="rr-arch" src="assets/img/mosaic-gyaan-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Students at a Gyaan Rang digital workshop">
+          <figcaption data-i18n="rang.gyaan">Gyaan Rang &middot; Digital &amp; journalism cohort</figcaption>
         </figure>
-        <figure class="mosaic-item">
-          <img class="rr-arch" src="assets/img/mosaic-vyapaar-480.webp" width="480" height="360" loading="lazy" decoding="async" alt="Sanganeri wooden block prints">
-          <figcaption data-i18n="rang.vyapaar">Vyapaar Rang</figcaption>
+        <figure class="rr-gallery__item">
+          <img class="rr-arch" src="assets/img/mosaic-vyapaar-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Traditional Sanganeri wooden printing blocks in Jaipur">
+          <figcaption data-i18n="rang.vyapaar">Vyapaar Rang &middot; Artisan spotlight</figcaption>
         </figure>
-        <figure class="mosaic-item">
-          <img class="rr-arch" src="assets/img/mosaic-pottery-480.webp" width="480" height="360" loading="lazy" decoding="async" alt="Jaipur Blue Pottery">
-          <figcaption>Jaipur Blue Pottery</figcaption>
+        <figure class="rr-gallery__item">
+          <img class="rr-arch" src="assets/img/mosaic-pottery-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Jaipur Blue Pottery vessels">
+          <figcaption>Jaipur Blue Pottery (ODOP)</figcaption>
         </figure>
-        <figure class="mosaic-item">
-          <img class="rr-arch" src="assets/img/mosaic-niyam-480.webp" width="480" height="360" loading="lazy" decoding="async" alt="Rajasthan Vidhan Sabha Jaipur">
-          <figcaption data-i18n="rang.niyam">Niyam Rang</figcaption>
+        <figure class="rr-gallery__item">
+          <img class="rr-arch" src="assets/img/mosaic-niyam-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Rajasthan Vidhan Sabha Jaipur">
+          <figcaption data-i18n="rang.niyam">Niyam Rang &middot; Civic &amp; scheme literacy</figcaption>
         </figure>
-        <figure class="mosaic-item">
-          <img class="rr-arch" src="assets/img/mosaic-sanskar-480.webp" width="480" height="360" loading="lazy" decoding="async" alt="Rajasthani folk musicians">
-          <figcaption data-i18n="rang.sanskar">Sanskar Rang</figcaption>
+        <figure class="rr-gallery__item">
+          <img class="rr-arch" src="assets/img/mosaic-sanskar-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Rajasthani folk musicians in Jaipur">
+          <figcaption data-i18n="rang.sanskar">Sanskar Rang &middot; Living folk culture</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="spotlights.eyebrow">In Focus</span>
+        <h2 data-i18n="spotlights.h2">Community Spotlights</h2>
+        <p data-i18n="spotlights.lead">Youth learners, regional craft producers, and civic explainers across our Four Rangs.</p>
+      </div>
+
+      <div style="display:grid; gap:1.25rem;">
+        <article class="rr-spotlight rr-spotlight--gyaan">
+          <div class="rr-spotlight__media">
+            <img class="rr-arch" src="assets/img/mosaic-gyaan-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Students practicing digital marketing and reporting skills">
+          </div>
+          <div class="rr-spotlight__body">
+            <span class="rr-chip">Gyaan Rang &middot; Youth Spotlight</span>
+            <h3>Rural Digital &amp; Journalism Cohort</h3>
+            <p class="rr-spotlight__meta">Jaipur &amp; Districts &middot; Practical Training</p>
+            <p>Equipping college and rural youth with hands-on local reporting, writing, media literacy, and digital marketing skills.</p>
+            <a class="rr-cta btn btn--outline btn--sm" href="gyaan-rang.html">Explore Gyaan Rang &rarr;</a>
+          </div>
+        </article>
+
+        <article class="rr-spotlight rr-spotlight--vyapaar">
+          <div class="rr-spotlight__media">
+            <img class="rr-arch" src="assets/img/mosaic-vyapaar-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Jaipur block-print wooden blocks">
+          </div>
+          <div class="rr-spotlight__body">
+            <span class="rr-chip">Vyapaar Rang &middot; Artisan Spotlight</span>
+            <h3>Jaipur Craft &amp; MSME Collective</h3>
+            <p class="rr-spotlight__meta">Sanganer &amp; Bagru &middot; District Craft &middot; ODOP</p>
+            <p>Connecting traditional block printers, Blue Pottery artisans, and local vendors with digital storytelling and ODOP schemes.</p>
+            <a class="rr-cta btn btn--outline btn--sm" href="vyapaar-rang.html">Explore Vyapaar Rang &rarr;</a>
+          </div>
+        </article>
+
+        <article class="rr-spotlight rr-spotlight--niyam">
+          <div class="rr-spotlight__media">
+            <img class="rr-arch" src="assets/img/mosaic-niyam-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Rajasthan Vidhan Sabha building in Jaipur">
+          </div>
+          <div class="rr-spotlight__body">
+            <span class="rr-chip">Niyam Rang &middot; Civic Desk</span>
+            <h3>Plain-Language Constitution &amp; Scheme Guides</h3>
+            <p class="rr-spotlight__meta">English &amp; हिन्दी &middot; Non-Partisan</p>
+            <p>Breaking down Fundamental Rights, Panchayati Raj, RTI, Udyam Registration, and Skill portals clearly with official links.</p>
+            <a class="rr-cta btn btn--outline btn--sm" href="resources.html">Read Niyam Guides &rarr;</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>

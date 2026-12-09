@@ -167,12 +167,14 @@ function build() {
 
   const tokensHash = fileHash(path.join(DIST, 'assets', 'css', 'tokens.css'));
   const cssHash = fileHash(path.join(DIST, 'assets', 'css', 'style.css'));
+  const compHash = fileHash(path.join(DIST, 'assets', 'css', 'components.css'));
   const i18nHash = fileHash(path.join(DIST, 'assets', 'js', 'i18n.js'));
   const jsHash = fileHash(path.join(DIST, 'assets', 'js', 'main.js'));
 
   const headTpl = fs.readFileSync(path.join(SRC, 'partials', 'head.html'), 'utf8')
     .replace('assets/css/tokens.css', `assets/css/tokens.css?v=${tokensHash}`)
-    .replace('assets/css/style.css', `assets/css/style.css?v=${cssHash}`);
+    .replace('assets/css/style.css', `assets/css/style.css?v=${cssHash}`)
+    .replace('assets/css/components.css', `assets/css/components.css?v=${compHash}`);
   const headerTpl = fs.readFileSync(path.join(SRC, 'partials', 'header.html'), 'utf8');
   const footerTpl = fs.readFileSync(path.join(SRC, 'partials', 'footer.html'), 'utf8')
     .replace('assets/js/i18n.js', `assets/js/i18n.js?v=${i18nHash}`)

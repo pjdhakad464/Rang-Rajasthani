@@ -544,16 +544,10 @@ footer a {
   color: var(--rr-muted);
 }
 
-/* Reusable Jharokha Arch Frame (.rr-arch) */
-.rr-arch {
-  width: 100%;
-  height: auto;
-  display: block;
+/* Hero Arch Override (keeps 4:3 Hawa Mahal proportions; components.css sets 4:5 on gallery/spotlight) */
+.rr-hero__media .rr-arch {
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 48% 48% 10px 10px / 34% 34% 10px 10px;
-  border: 1px solid rgba(23, 53, 99, 0.15);
-  box-shadow: var(--shadow-card);
 }
 
 .jharokha-card {
