@@ -8,6 +8,8 @@ const DIST = path.join(ROOT, 'dist');
 
 const site = JSON.parse(fs.readFileSync(path.join(SRC, 'data', 'site.json'), 'utf8'));
 const pillars = JSON.parse(fs.readFileSync(path.join(SRC, 'data', 'pillars.json'), 'utf8'));
+const stats = JSON.parse(fs.readFileSync(path.join(SRC, 'data', 'stats.json'), 'utf8'));
+const stories = JSON.parse(fs.readFileSync(path.join(SRC, 'data', 'stories.json'), 'utf8'));
 
 const ICONS = {
   'book-mic': `<svg class="rang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -39,6 +41,13 @@ const ICONS = {
   </svg>`
 };
 
+const PILLAR_I18N_KEY = {
+  'gyaan-rang': 'rang.gyaan',
+  'vyapaar-rang': 'rang.vyapaar',
+  'niyam-rang': 'rang.niyam',
+  'sanskar-rang': 'rang.sanskar'
+};
+
 function escapeHtml(str) {
   return String(str)
     .replaceAll('&', '&amp;')
@@ -60,6 +69,14 @@ function copyDir(srcDir, destDir) {
   }
 }
 
+function fileHash(filePath) {
+  return crypto
+    .createHash('sha256')
+    .update(fs.readFileSync(filePath))
+    .digest('hex')
+    .slice(0, 8);
+}
+
 function renderSocialList(compact = false) {
   return site.socials
     .map((s) => {
@@ -71,22 +88,67 @@ function renderSocialList(compact = false) {
     .join('\n          ');
 }
 
-function renderPillarCards() {
+function renderPillarCards(rootPrefix = '') {
   return pillars
     .map((p) => {
       const icon = ICONS[p.icon] || '';
-      const pageHref = p.href.replace(/^\//, '');
+      const pageHref = rootPrefix + p.href.replace(/^\//, '');
+      const k = PILLAR_I18N_KEY[p.id] || '';
       return `<a class="pillar-card pillar-card--${p.colorKey}" href="${pageHref}">
         <div class="pillar-card__top">
           <span class="pillar-card__icon">${icon}</span>
-          <span class="pillar-card__meaning">${escapeHtml(p.meaning)}</span>
+          <span class="pillar-card__meaning" data-i18n="${k}.meaning">${escapeHtml(p.meaning)}</span>
         </div>
-        <h3 class="pillar-card__title">${escapeHtml(p.name)}</h3>
-        <p class="pillar-card__subtitle">${escapeHtml(p.subtitle)}</p>
-        <span class="pillar-card__link">Explore ${escapeHtml(p.name)} &rarr;</span>
+        <h3 class="pillar-card__title" data-i18n="${k}">${escapeHtml(p.name)}</h3>
+        <p class="pillar-card__subtitle" data-i18n="${k}.sub">${escapeHtml(p.subtitle)}</p>
+        <span class="pillar-card__link" data-i18n="${k}">Explore ${escapeHtml(p.name)} &rarr;</span>
       </a>`;
     })
     .join('\n      ');
+}
+
+function renderStatsSection() {
+  const cardsHtml = stats.cards
+    .map(
+      (c) => `<div class="stat-card" data-stat-id="${escapeHtml(c.id)}">
+          <span class="stat-card__value" data-stat-en="${escapeHtml(c.value)}" data-stat-hi="${escapeHtml(c.valueHi)}">${escapeHtml(c.value)}</span>
+          <span class="stat-card__label" data-stat-en="${escapeHtml(c.label)}" data-stat-hi="${escapeHtml(c.labelHi)}">${escapeHtml(c.label)}</span>
+          <span class="stat-card__note" data-stat-en="${escapeHtml(c.note)}" data-stat-hi="${escapeHtml(c.noteHi)}">${escapeHtml(c.note)}</span>
+        </div>`
+    )
+    .join('\n        ');
+
+  return `<p class="stats-as-of" data-stats-asof data-asof-en="Verified reach as of ${escapeHtml(stats.asOf)}" data-asof-hi="सत्यापित पहुँच (${escapeHtml(stats.asOfHi)} तक)">Verified reach as of ${escapeHtml(stats.asOf)}</p>
+      <div class="grid-4" data-stats-grid>
+        ${cardsHtml}
+      </div>`;
+}
+
+function renderStoriesGrid() {
+  return stories
+    .map(
+      (s) => `<article class="story-card card--accent-${escapeHtml(s.colorKey)}" data-story-rang="${escapeHtml(s.rang)}">
+          <div>
+            <span class="eyebrow" data-story-field="tag" data-en="${escapeHtml(s.rangLabel)} · ${escapeHtml(s.tag)}" data-hi="${escapeHtml(s.rangLabelHi)} · ${escapeHtml(s.tagHi)}">${escapeHtml(s.rangLabel)} &middot; ${escapeHtml(s.tag)}</span>
+            <h3 data-story-field="title" data-en="${escapeHtml(s.title)}" data-hi="${escapeHtml(s.titleHi)}">${escapeHtml(s.title)}</h3>
+            <p data-story-field="summary" data-en="${escapeHtml(s.summary)}" data-hi="${escapeHtml(s.summaryHi)}">${escapeHtml(s.summary)}</p>
+          </div>
+          <a class="rr-cta btn btn--outline btn--sm" href="${escapeHtml(s.href)}" data-story-field="cta" data-en="${escapeHtml(s.cta)}" data-hi="${escapeHtml(s.ctaHi)}">${escapeHtml(s.cta)} &rarr;</a>
+        </article>`
+    )
+    .join('\n        ');
+}
+
+function collectPages(dir, prefix = '') {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      results.push(...collectPages(path.join(dir, entry.name), prefix + entry.name + '/'));
+    } else if (entry.name.endsWith('.html')) {
+      results.push({ relPath: prefix + entry.name, absPath: path.join(dir, entry.name) });
+    }
+  }
+  return results;
 }
 
 function build() {
@@ -97,56 +159,74 @@ function build() {
 
   copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
 
-  const cssHash = crypto
-    .createHash('sha256')
-    .update(fs.readFileSync(path.join(DIST, 'assets', 'css', 'style.css')))
-    .digest('hex')
-    .slice(0, 8);
-  const jsHash = crypto
-    .createHash('sha256')
-    .update(fs.readFileSync(path.join(DIST, 'assets', 'js', 'main.js')))
-    .digest('hex')
-    .slice(0, 8);
+  // Copy JSON data sources so client-side JS can inspect/refresh them
+  const distDataDir = path.join(DIST, 'assets', 'data');
+  fs.mkdirSync(distDataDir, { recursive: true });
+  fs.copyFileSync(path.join(SRC, 'data', 'stats.json'), path.join(distDataDir, 'stats.json'));
+  fs.copyFileSync(path.join(SRC, 'data', 'stories.json'), path.join(distDataDir, 'stories.json'));
+
+  const tokensHash = fileHash(path.join(DIST, 'assets', 'css', 'tokens.css'));
+  const cssHash = fileHash(path.join(DIST, 'assets', 'css', 'style.css'));
+  const i18nHash = fileHash(path.join(DIST, 'assets', 'js', 'i18n.js'));
+  const jsHash = fileHash(path.join(DIST, 'assets', 'js', 'main.js'));
 
   const headTpl = fs.readFileSync(path.join(SRC, 'partials', 'head.html'), 'utf8')
+    .replace('assets/css/tokens.css', `assets/css/tokens.css?v=${tokensHash}`)
     .replace('assets/css/style.css', `assets/css/style.css?v=${cssHash}`);
   const headerTpl = fs.readFileSync(path.join(SRC, 'partials', 'header.html'), 'utf8');
   const footerTpl = fs.readFileSync(path.join(SRC, 'partials', 'footer.html'), 'utf8')
+    .replace('assets/js/i18n.js', `assets/js/i18n.js?v=${i18nHash}`)
     .replace('assets/js/main.js', `assets/js/main.js?v=${jsHash}`);
 
-  const pagesDir = path.join(SRC, 'pages');
-  const pageFiles = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'));
+  const pages = collectPages(path.join(SRC, 'pages'));
   const builtUrls = [];
 
-  for (const file of pageFiles) {
-    const raw = fs.readFileSync(path.join(pagesDir, file), 'utf8');
+  for (const { relPath, absPath } of pages) {
+    const raw = fs.readFileSync(absPath, 'utf8');
     const metaMatch = raw.match(/^<!--\s*META\s*(\{[\s\S]*?\})\s*-->\s*/);
     if (!metaMatch) {
-      throw new Error(`Missing <!-- META {...} --> block in src/pages/${file}`);
+      throw new Error(`Missing <!-- META {...} --> block in src/pages/${relPath}`);
     }
     const meta = JSON.parse(metaMatch[1]);
     const body = raw.slice(metaMatch[0].length);
 
-    const canonicalUrl = file === 'index.html' ? `${site.baseUrl}/` : `${site.baseUrl}/${file}`;
-    builtUrls.push({ file, canonicalUrl, priority: file === 'index.html' ? '1.0' : '0.8' });
+    const isHindiPage = relPath.startsWith('hi/');
+    const rootPrefix = isHindiPage ? '../' : '';
+    const htmlLang = meta.lang || (isHindiPage ? 'hi' : 'en');
 
-    const headHtml = headTpl
+    const canonicalUrl = relPath === 'index.html' ? `${site.baseUrl}/` : `${site.baseUrl}/${relPath}`;
+    builtUrls.push({ relPath, canonicalUrl, priority: relPath === 'index.html' ? '1.0' : '0.8' });
+
+    let hreflangLinks = '';
+    if (meta.hreflangEn && meta.hreflangHi) {
+      hreflangLinks =
+        `<link rel="alternate" hreflang="en" href="${escapeHtml(site.baseUrl + '/' + meta.hreflangEn)}">\n  ` +
+        `<link rel="alternate" hreflang="hi" href="${escapeHtml(site.baseUrl + '/' + meta.hreflangHi)}">`;
+    }
+
+    let headHtml = headTpl
+      .replaceAll('{{ROOT_PREFIX}}', rootPrefix)
+      .replaceAll('{{HTML_LANG}}', isHindiPage ? `${htmlLang}" data-page-lang="hi" data-alt-en="../${escapeHtml(meta.hreflangEn || 'resources.html')}` : htmlLang)
       .replaceAll('{{PAGE_TITLE}}', escapeHtml(meta.title))
       .replaceAll('{{PAGE_DESCRIPTION}}', escapeHtml(meta.description))
       .replaceAll('{{CANONICAL_URL}}', escapeHtml(canonicalUrl))
+      .replaceAll('{{HREFLANG_LINKS}}', hreflangLinks)
       .replaceAll('{{SITE_NAME}}', escapeHtml(site.siteName))
-      .replaceAll('{{THEME_ACCENT}}', escapeHtml(meta.accent || '#1A3A6B'));
+      .replaceAll('{{THEME_ACCENT}}', escapeHtml(meta.accent || '#173563'));
 
     const activeKey = meta.nav || '';
-    const headerHtml = headerTpl.replace(/<a\b[^>]*data-nav="([^"]+)"[^>]*>/g, (tag, key) => {
-      if (key !== activeKey) return tag;
-      if (/\bclass="([^"]*)"/.test(tag)) {
-        return tag.replace(/\bclass="([^"]*)"/, 'class="$1 is-active" aria-current="page"');
-      }
-      return tag.replace(`data-nav="${key}"`, `data-nav="${key}" aria-current="page" class="is-active"`);
-    });
+    const headerHtml = headerTpl
+      .replaceAll('{{ROOT_PREFIX}}', rootPrefix)
+      .replace(/<a\b[^>]*data-nav="([^"]+)"[^>]*>/g, (tag, key) => {
+        if (key !== activeKey) return tag;
+        if (/\bclass="([^"]*)"/.test(tag)) {
+          return tag.replace(/\bclass="([^"]*)"/, 'class="$1 is-active" aria-current="page"');
+        }
+        return tag.replace(`data-nav="${key}"`, `data-nav="${key}" aria-current="page" class="is-active"`);
+      });
 
     const footerHtml = footerTpl
+      .replaceAll('{{ROOT_PREFIX}}', rootPrefix)
       .replaceAll('{{LEGAL_STATUS}}', escapeHtml(site.legalStatus))
       .replaceAll('{{SISTER_DESC}}', escapeHtml(site.sisterOrg.description))
       .replaceAll('{{SISTER_URL}}', escapeHtml(site.sisterOrg.url))
@@ -158,7 +238,10 @@ function build() {
       .replace('{{HEAD}}', headHtml)
       .replace('{{HEADER}}', headerHtml)
       .replace('{{FOOTER}}', footerHtml)
-      .replaceAll('{{PILLAR_CARDS}}', renderPillarCards())
+      .replaceAll('{{ROOT_PREFIX}}', rootPrefix)
+      .replaceAll('{{PILLAR_CARDS}}', renderPillarCards(rootPrefix))
+      .replaceAll('{{STATS_SECTION}}', renderStatsSection())
+      .replaceAll('{{STORIES_GRID}}', renderStoriesGrid())
       .replaceAll('{{SOCIAL_LIST_FULL}}', renderSocialList(false))
       .replaceAll('{{SITE_EMAIL}}', escapeHtml(site.contact.email))
       .replaceAll('{{SITE_PHONE}}', escapeHtml(site.contact.phone))
@@ -170,7 +253,9 @@ function build() {
       fullHtml = fullHtml.replaceAll(`{{ICON:${iconKey}}}`, svg);
     }
 
-    fs.writeFileSync(path.join(DIST, file), fullHtml, 'utf8');
+    const outPath = path.join(DIST, relPath);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, fullHtml, 'utf8');
   }
 
   const today = new Date().toISOString().slice(0, 10);

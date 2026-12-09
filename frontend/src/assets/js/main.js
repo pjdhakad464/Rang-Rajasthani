@@ -140,4 +140,46 @@
       });
     });
   }
+
+  // 5. Latest Stories / Resources Filter by Rang (Home page, data-driven from stories.json)
+  var storyBtns = document.querySelectorAll('[data-story-filter]');
+  var storyCards = document.querySelectorAll('[data-story-rang]');
+  if (storyBtns.length && storyCards.length) {
+    storyBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var rang = btn.getAttribute('data-story-filter');
+        storyBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        storyCards.forEach(function (card) {
+          var cardRang = card.getAttribute('data-story-rang');
+          card.hidden = !(rang === 'all' || cardRang === rang);
+        });
+      });
+    });
+  }
+
+  // 6. Bilingual sync for data-driven Stats & Stories when language toggles
+  function syncDataLang(lang) {
+    var attr = lang === 'hi' ? 'hi' : 'en';
+    var asOf = document.querySelector('[data-stats-asof]');
+    if (asOf) {
+      var val = asOf.getAttribute('data-asof-' + attr);
+      if (val) asOf.textContent = val;
+    }
+    document.querySelectorAll('[data-stat-' + attr + ']').forEach(function (el) {
+      var t = el.getAttribute('data-stat-' + attr);
+      if (t) el.textContent = t;
+    });
+    document.querySelectorAll('[data-story-field]').forEach(function (el) {
+      var t = el.getAttribute('data-' + attr);
+      if (t) {
+        el.textContent = el.getAttribute('data-story-field') === 'cta' ? t + ' \u2192' : t;
+      }
+    });
+  }
+
+  window.addEventListener('rr:langchange', function (e) {
+    if (e && e.detail && e.detail.lang) syncDataLang(e.detail.lang);
+  });
 })();

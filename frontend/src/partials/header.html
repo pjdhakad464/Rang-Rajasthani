@@ -1,4 +1,4 @@
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
 <div class="rang-ribbon" aria-hidden="true">
   <span class="rang-ribbon__seg rang-ribbon__seg--pink"></span>
   <span class="rang-ribbon__seg rang-ribbon__seg--marigold"></span>
@@ -7,65 +7,68 @@
 </div>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="{{ROOT_PREFIX}}index.html">
       <span class="brand__mark" aria-hidden="true">
         <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
-          <path d="M5 31V15C5 9 11 5 18 4C25 5 31 9 31 15V31H5Z" stroke="#1A3A6B" stroke-width="2" fill="#FFFDF9"/>
+          <path d="M5 31V15C5 9 11 5 18 4C25 5 31 9 31 15V31H5Z" stroke="#173563" stroke-width="2" fill="#FFFDF9"/>
           <circle cx="13.5" cy="17" r="3.2" fill="#C2185B"/>
-          <circle cx="22.5" cy="17" r="3.2" fill="#F9A825"/>
-          <circle cx="13.5" cy="24.5" r="3.2" fill="#1A3A6B"/>
-          <circle cx="22.5" cy="24.5" r="3.2" fill="#C86D44"/>
+          <circle cx="22.5" cy="17" r="3.2" fill="#F59E0B"/>
+          <circle cx="13.5" cy="24.5" r="3.2" fill="#173563"/>
+          <circle cx="22.5" cy="24.5" r="3.2" fill="#B8532F"/>
         </svg>
       </span>
       <span class="brand__text">
-        <strong class="brand__name">Rang Rajasthani</strong>
-        <span class="brand__sub">The Colors of Rajasthan</span>
+        <strong class="brand__name" data-i18n="brand.name">Rang Rajasthani</strong>
+        <span class="brand__sub" data-i18n="brand.sub">The Colors of Rajasthan</span>
       </span>
     </a>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-      <span class="nav-toggle__bar"></span>
-      <span class="nav-toggle__bar"></span>
-      <span class="nav-toggle__bar"></span>
-    </button>
+    <div class="header-controls">
+      <button class="rr-lang-toggle" data-lang-toggle type="button" aria-label="हिन्दी में देखें">हिन्दी</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </div>
 
-    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+    <nav class="primary-nav rr-nav" id="primary-nav" aria-label="Primary navigation">
       <ul class="nav-list">
-        <li><a href="index.html" data-nav="home">Home</a></li>
-        <li><a href="about.html" data-nav="about">About Us</a></li>
+        <li><a href="{{ROOT_PREFIX}}index.html" data-nav="home" data-i18n="nav.home">Home</a></li>
+        <li><a href="{{ROOT_PREFIX}}about.html" data-nav="about" data-i18n="nav.about">About Us</a></li>
         <li class="nav-item--has-menu">
-          <a href="pillars.html" data-nav="pillars">The Four Rangs</a>
+          <a href="{{ROOT_PREFIX}}pillars.html" data-nav="pillars" data-i18n="nav.rangs">The Four Rangs</a>
           <ul class="nav-submenu" aria-label="The Four Rang Pillars">
             <li>
-              <a href="gyaan-rang.html" data-nav="gyaan-rang" class="submenu-link submenu-link--pink">
-                <strong>Gyaan Rang</strong>
-                <span>Digital marketing &amp; journalism training</span>
+              <a href="{{ROOT_PREFIX}}gyaan-rang.html" data-nav="gyaan-rang" class="submenu-link submenu-link--pink">
+                <strong data-i18n="rang.gyaan">Gyaan Rang</strong>
+                <span data-i18n="rang.gyaan.short">Digital marketing &amp; journalism training</span>
               </a>
             </li>
             <li>
-              <a href="vyapaar-rang.html" data-nav="vyapaar-rang" class="submenu-link submenu-link--marigold">
-                <strong>Vyapaar Rang</strong>
-                <span>Local business, MSME &amp; ODOP spotlights</span>
+              <a href="{{ROOT_PREFIX}}vyapaar-rang.html" data-nav="vyapaar-rang" class="submenu-link submenu-link--marigold">
+                <strong data-i18n="rang.vyapaar">Vyapaar Rang</strong>
+                <span data-i18n="rang.vyapaar.short">Local business, MSME &amp; ODOP spotlights</span>
               </a>
             </li>
             <li>
-              <a href="niyam-rang.html" data-nav="niyam-rang" class="submenu-link submenu-link--indigo">
-                <strong>Niyam Rang</strong>
-                <span>Civic, scheme &amp; constitutional awareness</span>
+              <a href="{{ROOT_PREFIX}}niyam-rang.html" data-nav="niyam-rang" class="submenu-link submenu-link--indigo">
+                <strong data-i18n="rang.niyam">Niyam Rang</strong>
+                <span data-i18n="rang.niyam.short">Civic, scheme &amp; constitutional awareness</span>
               </a>
             </li>
             <li>
-              <a href="sanskar-rang.html" data-nav="sanskar-rang" class="submenu-link submenu-link--terracotta">
-                <strong>Sanskar Rang</strong>
-                <span>Culture, community roots &amp; partnerships</span>
+              <a href="{{ROOT_PREFIX}}sanskar-rang.html" data-nav="sanskar-rang" class="submenu-link submenu-link--terracotta">
+                <strong data-i18n="rang.sanskar">Sanskar Rang</strong>
+                <span data-i18n="rang.sanskar.short">Culture, community roots &amp; partnerships</span>
               </a>
             </li>
           </ul>
         </li>
-        <li><a href="resources.html" data-nav="resources">Resources</a></li>
-        <li><a href="impact.html" data-nav="impact">Impact &amp; Gallery</a></li>
-        <li><a href="contact.html" data-nav="contact">Contact</a></li>
-        <li class="nav-cta"><a href="get-involved.html" data-nav="get-involved" class="btn btn--primary btn--sm">Get Involved</a></li>
+        <li><a href="{{ROOT_PREFIX}}resources.html" data-nav="resources" data-i18n="nav.resources">Resources</a></li>
+        <li><a href="{{ROOT_PREFIX}}impact.html" data-nav="impact" data-i18n="nav.impact">Impact &amp; Gallery</a></li>
+        <li><a href="{{ROOT_PREFIX}}contact.html" data-nav="contact" data-i18n="nav.contact">Contact</a></li>
+        <li class="nav-cta"><a href="{{ROOT_PREFIX}}get-involved.html" data-nav="get-involved" class="btn btn--primary btn--sm rr-cta" data-i18n="cta.involved">Get Involved</a></li>
       </ul>
     </nav>
   </div>

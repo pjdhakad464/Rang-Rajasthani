@@ -1,0 +1,46 @@
+{
+  "asOf": "3 Dec 2026",
+  "asOfHi": "3 दिसंबर 2026",
+  "cards": [
+    {
+      "id": "owned-reach",
+      "scope": "owned",
+      "value": "3.52 Lakh+",
+      "valueHi": "3.52 लाख+",
+      "label": "Owned Reach (Rang Rajasthani)",
+      "labelHi": "स्वयं की पहुँच (रंग राजस्थानी)",
+      "note": "173K YouTube · 78K Facebook · 74.7K Instagram · 17.8K X · 9.4K Pinterest",
+      "noteHi": "173K यूट्यूब · 78K फेसबुक · 74.7K इंस्टाग्राम · 17.8K X · 9.4K पिंटरेस्ट"
+    },
+    {
+      "id": "combined-reach",
+      "scope": "combined",
+      "value": "8.09 Lakh+",
+      "valueHi": "8.09 लाख+",
+      "label": "Combined Reach (incl. Live Sach)",
+      "labelHi": "संयुक्त पहुँच (लाइव सच सहित)",
+      "note": "10 accounts across Rang Rajasthani & sister agency Live Sach",
+      "noteHi": "रंग राजस्थानी और सहयोगी एजेंसी लाइव सच के 10 खाते"
+    },
+    {
+      "id": "pillars-count",
+      "scope": "program",
+      "value": "4 Rangs",
+      "valueHi": "4 रंग",
+      "label": "Connected Action Pillars",
+      "labelHi": "एकीकृत कार्य स्तंभ",
+      "note": "Gyaan, Vyapaar, Niyam & Sanskar Rang",
+      "noteHi": "ज्ञान, व्यापार, नियम और संस्कार रंग"
+    },
+    {
+      "id": "cohort-status",
+      "scope": "program",
+      "value": "Open Now",
+      "valueHi": "आवेदन खुले",
+      "label": "Inaugural Rajasthan Cohorts",
+      "labelHi": "प्रथम राजस्थान बैच",
+      "note": "Accepting youth, MSME, volunteer & CSR entries",
+      "noteHi": "छात्र, MSME, स्वयंसेवक और CSR आवेदन जारी"
+    }
+  ]
+}

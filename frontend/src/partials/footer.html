@@ -1,44 +1,45 @@
-<footer class="site-footer">
+<footer class="site-footer rr-footer">
   <div class="blockprint-divider" aria-hidden="true"></div>
   <div class="container site-footer__grid">
     <div class="footer-col footer-col--brand">
-      <strong class="footer-brand">Rang Rajasthani</strong>
-      <p class="footer-tagline">The Colors of Rajasthan — Knowledge, Enterprise, Governance &amp; Culture.</p>
-      <p class="footer-sister">
+      <strong class="footer-brand" data-i18n="brand.name">Rang Rajasthani</strong>
+      <p class="footer-tagline" data-i18n="footer.tagline">The Colors of Rajasthan — Knowledge, Enterprise, Governance &amp; Culture.</p>
+      <p class="footer-sister" data-i18n-html="footer.sister">
         {{SISTER_DESC}}
         <a href="{{SISTER_URL}}" target="_blank" rel="noopener noreferrer">Visit Live Sach &rarr;</a>
       </p>
       <div class="legal-notice-box" role="note">
-        <strong>Registration &amp; Legal Status:</strong>
-        <span>{{LEGAL_STATUS}}</span>
+        <strong data-i18n="footer.legal.title">Registration &amp; Legal Status:</strong>
+        <span data-i18n="footer.legal.body">{{LEGAL_STATUS}}</span>
       </div>
     </div>
 
     <div class="footer-col">
-      <h2 class="footer-heading">The Four Rangs</h2>
+      <h2 class="footer-heading" data-i18n="nav.rangs">The Four Rangs</h2>
       <ul class="footer-links">
-        <li><a href="gyaan-rang.html"><strong>Gyaan Rang</strong> — Knowledge &amp; Skills</a></li>
-        <li><a href="vyapaar-rang.html"><strong>Vyapaar Rang</strong> — Local MSMEs &amp; ODOP</a></li>
-        <li><a href="niyam-rang.html"><strong>Niyam Rang</strong> — Civic &amp; Scheme Literacy</a></li>
-        <li><a href="sanskar-rang.html"><strong>Sanskar Rang</strong> — Culture &amp; Sustainability</a></li>
+        <li><a href="{{ROOT_PREFIX}}gyaan-rang.html"><strong data-i18n="rang.gyaan">Gyaan Rang</strong> &mdash; <span data-i18n="rang.gyaan.short">Knowledge &amp; Skills</span></a></li>
+        <li><a href="{{ROOT_PREFIX}}vyapaar-rang.html"><strong data-i18n="rang.vyapaar">Vyapaar Rang</strong> &mdash; <span data-i18n="rang.vyapaar.short">Local MSMEs &amp; ODOP</span></a></li>
+        <li><a href="{{ROOT_PREFIX}}niyam-rang.html"><strong data-i18n="rang.niyam">Niyam Rang</strong> &mdash; <span data-i18n="rang.niyam.short">Civic &amp; Scheme Literacy</span></a></li>
+        <li><a href="{{ROOT_PREFIX}}sanskar-rang.html"><strong data-i18n="rang.sanskar">Sanskar Rang</strong> &mdash; <span data-i18n="rang.sanskar.short">Culture &amp; Sustainability</span></a></li>
       </ul>
     </div>
 
     <div class="footer-col">
-      <h2 class="footer-heading">Explore &amp; Join</h2>
+      <h2 class="footer-heading" data-i18n="footer.explore">Explore &amp; Join</h2>
       <ul class="footer-links">
-        <li><a href="about.html">About Us &amp; Founders</a></li>
-        <li><a href="get-involved.html">Get Involved / Apply</a></li>
-        <li><a href="resources.html">Niyam Rang Resources</a></li>
-        <li><a href="impact.html">Impact &amp; Gallery</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="{{ROOT_PREFIX}}about.html" data-i18n="footer.about">About Us &amp; Founders</a></li>
+        <li><a href="{{ROOT_PREFIX}}get-involved.html" data-i18n="hero.cta2">Get Involved / Apply</a></li>
+        <li><a href="{{ROOT_PREFIX}}resources.html" data-i18n="footer.resources">Niyam Rang Resources</a></li>
+        <li><a href="{{ROOT_PREFIX}}hi/resources.html">हिन्दी नागरिक संसाधन (/hi/)</a></li>
+        <li><a href="{{ROOT_PREFIX}}impact.html" data-i18n="nav.impact">Impact &amp; Gallery</a></li>
+        <li><a href="{{ROOT_PREFIX}}contact.html" data-i18n="footer.contact">Contact Us</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
-      <h2 class="footer-heading">Connect</h2>
-      <p class="footer-contact-line"><strong>Base:</strong> {{SITE_LOCATION}}</p>
-      <p class="footer-contact-line"><strong>Inquiries:</strong> <a href="contact.html">{{SITE_EMAIL}}</a></p>
+      <h2 class="footer-heading" data-i18n="footer.connect">Connect</h2>
+      <p class="footer-contact-line"><strong data-i18n="footer.base">Base:</strong> {{SITE_LOCATION}}</p>
+      <p class="footer-contact-line"><strong data-i18n="footer.inquiries">Inquiries:</strong> <a href="{{ROOT_PREFIX}}contact.html" data-i18n="footer.contact.link">{{SITE_EMAIL}}</a></p>
       <ul class="footer-socials">
         {{SOCIAL_LIST_COMPACT}}
       </ul>
@@ -46,11 +47,12 @@
   </div>
   <div class="site-footer__bottom">
     <div class="container site-footer__bottom-inner">
-      <p>&copy; 2026 Rang Rajasthani. Community-first, non-political social initiative.</p>
-      <p>Built light for Rajasthan&rsquo;s mobile readers &middot; <a href="sitemap.xml">Sitemap</a></p>
+      <p data-i18n="footer.copy">&copy; 2026 Rang Rajasthani. Community-first, non-political social initiative.</p>
+      <p><span data-i18n="footer.built">Built light for Rajasthan&rsquo;s mobile readers</span> &middot; <a href="{{ROOT_PREFIX}}sitemap.xml">Sitemap</a></p>
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js" defer></script>
+<script src="{{ROOT_PREFIX}}assets/js/i18n.js" defer></script>
+<script src="{{ROOT_PREFIX}}assets/js/main.js" defer></script>
 </body>
 </html>
