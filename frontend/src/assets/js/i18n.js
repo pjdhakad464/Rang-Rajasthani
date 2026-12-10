@@ -110,7 +110,7 @@
       'footer.connect': 'Connect',
       'footer.base': 'Base:',
       'footer.inquiries': 'Inquiries:',
-      'footer.contact.link': 'Direct inquiry via Contact Form below',
+      'footer.contact.link': 'Open Contact Form →',
       'footer.copy': '© 2026 Rang Rajasthani. Community-first, non-political social initiative.',
       'footer.built': 'Built light for Rajasthan’s mobile readers'
     },
@@ -218,7 +218,7 @@
       'footer.connect': 'जुड़ें',
       'footer.base': 'मुख्यालय:',
       'footer.inquiries': 'पूछताछ:',
-      'footer.contact.link': 'नीचे दिए संपर्क फॉर्म से सीधे लिखें',
+      'footer.contact.link': 'संपर्क फॉर्म खोलें →',
       'footer.copy': '© 2026 रंग राजस्थानी। समुदाय-प्रथम, गैर-राजनीतिक सामाजिक पहल।',
       'footer.built': 'राजस्थान के मोबाइल पाठकों के लिए हल्का और तेज़ निर्मित'
     }
