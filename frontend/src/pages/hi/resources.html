@@ -34,6 +34,12 @@
         <strong>संपादकीय मानक (गैर-राजनीतिक और तथ्यपरक):</strong> सभी मार्गदर्शिकाएं केवल सार्वजनिक पात्रता और आधिकारिक प्रक्रिया बताती हैं। आवेदन से पहले संबंधित <code>.gov.in</code> पोर्टल पर अंतिम तिथि अवश्य जांचें।
       </div>
 
+      <div class="rr-search-box">
+        <label class="skip-link" for="resource-search-input-hi">योजनाएं और संवैधानिक मार्गदर्शिका खोजें</label>
+        <input id="resource-search-input-hi" class="rr-search-input" type="search" data-resource-search placeholder="खोजें: RTI, उद्यम, ODOP, संविधान, कौशल...">
+        <span class="rr-filter-count" data-resource-count></span>
+      </div>
+
       <div class="filter-bar" role="group" aria-label="विषय के अनुसार चुनें">
         <button class="filter-btn is-active" type="button" data-filter="all">सभी गाइड</button>
         <button class="filter-btn" type="button" data-filter="constitution">संविधान के मूल आधार</button>
@@ -41,6 +47,8 @@
         <button class="filter-btn" type="button" data-filter="youth">युवा और कौशल</button>
         <button class="filter-btn" type="button" data-filter="citizen">नागरिक सेवाएं</button>
       </div>
+
+      <p class="notice-banner" data-resource-empty hidden>कोई मेल खाने वाली मार्गदर्शिका नहीं मिली। कृपया खोज साफ करें या &ldquo;सभी गाइड&rdquo; चुनें।</p>
 
       <div class="grid-2">
         <article class="card card--accent-indigo resource-item" data-category="constitution">

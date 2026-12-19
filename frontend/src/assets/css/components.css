@@ -36,16 +36,201 @@ footer li{ margin-block:.15rem; }
   padding:.25rem .6rem; border-radius:999px;
 }
 
-/* --- Gallery mosaic (arch-framed, lazy) ---------------------------------- */
+/* --- Gallery mosaic (arch-framed, lazy, clickable lightbox) -------------- */
 .rr-gallery__grid{
   display:grid; gap:1.25rem;
   grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
 }
-.rr-gallery__item{ margin:0; }
+.rr-gallery__item{
+  margin:0; position:relative; cursor:pointer;
+  border-radius:var(--radius-card);
+  transition:transform .18s ease;
+}
+.rr-gallery__item:hover{ transform:translateY(-3px); }
+.rr-gallery__item:focus-visible{ outline:3px solid var(--rang-gyaan); outline-offset:4px; }
 .rr-gallery__item img{ aspect-ratio:4/5; object-fit:cover; }
 .rr-gallery__item figcaption{
-  margin-top:.5rem; font-size:var(--fs-caption); color:var(--rr-muted);
+  margin-top:.55rem; font-size:var(--fs-caption); color:var(--rr-muted);
 }
+.rr-gallery__zoom{
+  position:absolute; top:.65rem; right:.65rem;
+  display:inline-flex; align-items:center; gap:.25rem;
+  padding:.24rem .55rem; border-radius:999px;
+  font-size:.74rem; font-weight:700;
+  background:rgba(28,22,19,.78); color:#fff;
+  border:1px solid rgba(252,211,125,.55);
+  pointer-events:none;
+}
+
+/* --- Top Scroll Progress Bar --------------------------------------------- */
+.rr-scroll-progress{
+  position:fixed; top:0; left:0; width:100%; height:3px; z-index:200;
+  background:linear-gradient(90deg, var(--rang-gyaan) 0%, var(--rang-vyapaar) 34%, var(--rang-niyam) 68%, var(--rang-sanskar) 100%);
+  transform:scaleX(var(--rr-scroll, 0));
+  transform-origin:left center;
+  pointer-events:none;
+}
+
+/* --- Hero Jaipur Mandala Ornament & Cultural Pill ------------------------ */
+.rr-hero{ position:relative; overflow:hidden; }
+.rr-hero .container{ position:relative; z-index:1; }
+.rr-hero__ornament{
+  position:absolute; right:-70px; top:-60px; width:360px; height:360px;
+  color:var(--rr-sandstone); opacity:.13; pointer-events:none;
+}
+@media (max-width:767px){
+  .rr-hero__ornament{ width:230px; height:230px; right:-65px; top:-45px; opacity:.1; }
+}
+.rr-cultural-quote{
+  display:inline-flex; flex-wrap:wrap; align-items:center; gap:.45rem;
+  margin-bottom:.85rem; padding:.38rem .85rem;
+  border-radius:var(--radius-sm);
+  background:rgba(255,253,249,.9);
+  border-left:4px solid var(--rang-vyapaar);
+  border-top:1px solid var(--rr-border-warm);
+  border-right:1px solid var(--rr-border-warm);
+  border-bottom:1px solid var(--rr-border-warm);
+  font-size:.9rem; font-weight:600; color:var(--rr-navy);
+}
+
+/* --- Interactive Rang Chakra Explorer ------------------------------------ */
+.rr-chakra{
+  display:grid; gap:2rem; align-items:center;
+  grid-template-columns:1fr;
+}
+@media (min-width:900px){
+  .rr-chakra{ grid-template-columns:minmax(280px, 380px) 1fr; gap:2.75rem; }
+}
+.rr-chakra__wheel-wrap{
+  display:flex; flex-direction:column; align-items:center; gap:.75rem;
+}
+.rr-chakra__wheel{
+  width:100%; max-width:340px; height:auto; overflow:visible;
+  filter:drop-shadow(0 12px 26px rgba(34,27,23,.12));
+}
+.chakra-petal{
+  cursor:pointer; transition:transform .2s ease, opacity .2s ease;
+  transform-origin:160px 160px;
+}
+.chakra-petal:hover{ opacity:.94; transform:scale(1.03); }
+.chakra-petal:focus-visible{ outline:none; }
+.chakra-petal.is-active{ transform:scale(1.045); }
+.chakra-petal path.chakra-petal__shape{
+  stroke:#FFFDF9; stroke-width:3; transition:stroke-width .2s ease, filter .2s ease;
+}
+.chakra-petal.is-active path.chakra-petal__shape{
+  stroke:#FFFDF9; stroke-width:4.5;
+  filter:drop-shadow(0 6px 14px rgba(34,27,23,.25));
+}
+.rr-chakra__hint{
+  font-size:.86rem; color:var(--rr-muted); text-align:center; margin:0;
+}
+
+.rr-role-tabs{
+  display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.1rem;
+}
+.rr-role-tab{
+  display:inline-flex; align-items:center; gap:.4rem;
+  min-height:var(--tap-min); padding:.45rem .9rem;
+  border-radius:999px; border:1.5px solid var(--rr-border-warm);
+  background:var(--rr-paper); color:var(--rr-ink);
+  font-family:var(--font-body); font-size:.88rem; font-weight:700;
+  cursor:pointer; transition:all .16s ease;
+}
+.rr-role-tab:hover{ border-color:var(--rr-navy); transform:translateY(-1px); }
+.rr-role-tab[aria-selected="true"]{
+  background:var(--tab-accent, var(--rr-navy));
+  border-color:var(--tab-accent, var(--rr-navy));
+  color:#fff;
+  box-shadow:0 6px 16px rgba(34,27,23,.14);
+}
+.rr-role-tab[data-chakra-role="vyapaar-rang"][aria-selected="true"]{
+  color:var(--rr-ink);
+}
+
+.rr-chakra__panel{
+  background:var(--rr-paper);
+  border:1.5px solid var(--rr-border-warm);
+  border-left:6px solid var(--panel-accent, var(--rang-gyaan));
+  border-radius:var(--radius-card);
+  padding:1.45rem;
+  box-shadow:var(--shadow-soft);
+}
+.rr-chakra__panel-top{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem;
+  margin-bottom:.5rem;
+}
+.rr-chakra__motto{
+  font-family:var(--font-display); font-size:1.05rem; font-weight:700;
+  color:var(--panel-accent, var(--rr-navy)); margin:0 0 .5rem;
+}
+.rr-chakra__list{
+  margin:.75rem 0 1.2rem; padding-left:1.2rem;
+}
+.rr-chakra__list li{ margin-bottom:.38rem; }
+.rr-chakra__actions{
+  display:flex; flex-wrap:wrap; gap:.75rem;
+}
+
+/* --- Filter Count & Resource Search Bar ---------------------------------- */
+.rr-filter-row{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:.75rem; margin-bottom:1.15rem;
+}
+.rr-filter-count{
+  font-size:.88rem; font-weight:600; color:var(--rr-muted);
+}
+.rr-search-box{
+  display:flex; flex-wrap:wrap; align-items:center; gap:.65rem;
+  margin-bottom:1.1rem;
+}
+.rr-search-input{
+  flex:1 1 260px; min-height:var(--tap-min);
+  padding:.55rem .95rem; font-family:var(--font-body); font-size:1rem;
+  border:1.5px solid var(--rr-border-warm); border-radius:999px;
+  background:var(--rr-paper); color:var(--rr-ink);
+}
+.rr-search-input:focus{ outline:2px solid var(--rr-navy); outline-offset:2px; }
+
+/* --- Jharokha Gallery Lightbox Modal ------------------------------------- */
+.rr-lightbox[hidden]{ display:none; }
+.rr-lightbox{
+  position:fixed; inset:0; z-index:400;
+  background:rgba(28,22,19,.86); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; padding:1rem;
+}
+.rr-lightbox__dialog{
+  position:relative; width:100%; max-width:620px; max-height:92vh; overflow:auto;
+  background:var(--rr-ivory); border:2px solid var(--rr-sandstone);
+  border-radius:var(--radius-card); padding:1.25rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.rr-lightbox__img{
+  width:100%; max-height:60vh; object-fit:cover;
+  border-radius:48% 48% 10px 10px / 22% 22% 10px 10px;
+  border:1px solid rgba(23,53,99,.18);
+}
+.rr-lightbox__caption{
+  margin:.85rem 0 1rem; font-size:.98rem; color:var(--rr-ink); font-weight:600;
+}
+.rr-lightbox__bar{
+  display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+}
+.rr-lightbox__nav{
+  display:flex; gap:.5rem;
+}
+.rr-lightbox__btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:var(--tap-min); min-height:var(--tap-min); padding:.45rem .9rem;
+  border-radius:999px; border:1.5px solid var(--rr-navy);
+  background:var(--rr-paper); color:var(--rr-navy); font-weight:700; cursor:pointer;
+}
+.rr-lightbox__btn:hover{ background:var(--rr-navy); color:#fff; }
+
+/* --- Subtle Scroll Reveal ------------------------------------------------ */
+.rr-reveal{ opacity:1; transform:none; transition:opacity .45s ease, transform .45s ease; }
+.js-ready .rr-reveal:not(.is-visible){ opacity:0; transform:translateY(14px); }
+.js-ready .rr-reveal.is-visible{ opacity:1; transform:none; }
 
 /* --- Spotlight card (artisan / youth), accent by Rang -------------------- */
 .rr-spotlight{

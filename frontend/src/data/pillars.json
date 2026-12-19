@@ -2,6 +2,7 @@
   {
     "id": "gyaan-rang",
     "name": "Gyaan Rang",
+    "nameHi": "ज्ञान रंग",
     "meaning": "The color of knowledge",
     "subtitle": "Digital marketing and hands-on journalism training for rural youth and students",
     "href": "/gyaan-rang.html",
@@ -14,6 +15,7 @@
   {
     "id": "vyapaar-rang",
     "name": "Vyapaar Rang",
+    "nameHi": "व्यापार रंग",
     "meaning": "The color of enterprise",
     "subtitle": "Local business and MSME promotion, plus ODOP-style district product policy spotlights",
     "href": "/vyapaar-rang.html",
@@ -26,6 +28,7 @@
   {
     "id": "niyam-rang",
     "name": "Niyam Rang",
+    "nameHi": "नियम रंग",
     "meaning": "The color of governance",
     "subtitle": "Plain-language awareness on government schemes, welfare eligibility, and the Constitution",
     "href": "/niyam-rang.html",
@@ -38,6 +41,7 @@
   {
     "id": "sanskar-rang",
     "name": "Sanskar Rang",
+    "nameHi": "संस्कार रंग",
     "meaning": "The color of culture & values",
     "subtitle": "Rajasthani heritage, community trust, and sustainable CSR & institutional partnerships",
     "href": "/sanskar-rang.html",

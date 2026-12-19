@@ -33,13 +33,21 @@
         <strong>Editorial Standard (Non-Political &amp; Factual):</strong> All Niyam Rang guides explain public eligibility rules and official processes neutrally, without political party endorsement or credit. Always verify final deadlines on the linked official <code>.gov.in</code> portals before applying.
       </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter resources by topic">
-        <button class="filter-btn is-active" type="button" data-filter="all">All Guides</button>
-        <button class="filter-btn" type="button" data-filter="constitution">Constitutional Basics</button>
-        <button class="filter-btn" type="button" data-filter="msme">MSME &amp; Artisans</button>
-        <button class="filter-btn" type="button" data-filter="youth">Youth &amp; Skills</button>
-        <button class="filter-btn" type="button" data-filter="citizen">Citizen Services</button>
+      <div class="rr-search-box">
+        <label class="skip-link" for="resource-search-input">Search civic and scheme guides</label>
+        <input id="resource-search-input" class="rr-search-input" type="search" data-resource-search placeholder="Search schemes, RTI, Udyam, Constitution, Skill...">
+        <span class="rr-filter-count" data-resource-count></span>
       </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter resources by topic">
+        <button class="filter-btn is-active" type="button" data-filter="all" data-i18n="resources.filter.all">All Guides</button>
+        <button class="filter-btn" type="button" data-filter="constitution" data-i18n="resources.filter.constitution">Constitutional Basics</button>
+        <button class="filter-btn" type="button" data-filter="msme" data-i18n="resources.filter.msme">MSME &amp; Artisans</button>
+        <button class="filter-btn" type="button" data-filter="youth" data-i18n="resources.filter.youth">Youth &amp; Skills</button>
+        <button class="filter-btn" type="button" data-filter="citizen" data-i18n="resources.filter.citizen">Citizen Services</button>
+      </div>
+
+      <p class="notice-banner" data-resource-empty hidden>No matching guides found. Try clearing your search or switching back to All Guides.</p>
 
       <div class="grid-2">
         <article class="card card--accent-indigo resource-item" data-category="constitution">

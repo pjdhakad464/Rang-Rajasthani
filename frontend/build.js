@@ -111,9 +111,9 @@ function renderPillarCards(rootPrefix = '') {
           <span class="pillar-card__icon">${icon}</span>
           <span class="pillar-card__meaning" data-i18n="${k}.meaning">${escapeHtml(p.meaning)}</span>
         </div>
-        <h3 class="pillar-card__title" data-i18n="${k}">${escapeHtml(p.name)}</h3>
+        <h3 class="pillar-card__title"><span data-i18n="${k}">${escapeHtml(p.name)}</span> <span class="pillar-card__hi" data-i18n="${k}.tag">${escapeHtml(p.nameHi || '')}</span></h3>
         <p class="pillar-card__subtitle" data-i18n="${k}.sub">${escapeHtml(p.subtitle)}</p>
-        <span class="pillar-card__link" data-i18n="${k}">Explore ${escapeHtml(p.name)} &rarr;</span>
+        <span class="pillar-card__link" data-i18n="${k}.cta">Explore ${escapeHtml(p.name)} &rarr;</span>
       </a>`;
     })
     .join('\n      ');

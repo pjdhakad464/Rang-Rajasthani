@@ -10,19 +10,27 @@
 
 <main id="main-content">
   <section class="hero rr-hero">
+    <svg class="rr-hero__ornament" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <circle cx="120" cy="120" r="110" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <circle cx="120" cy="120" r="88" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="120" cy="120" r="62" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <path d="M120 12 L138 68 L196 44 L172 102 L228 120 L172 138 L196 196 L138 172 L120 228 L102 172 L44 196 L68 138 L12 120 L68 102 L44 44 L102 68 Z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <circle cx="120" cy="120" r="24" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
     <div class="container hero__grid">
       <div class="rr-hero__copy">
-        <span class="eyebrow rr-eyebrow" data-i18n="hero.eyebrow">Jaipur &amp; Rajasthan &middot; Sister Initiative to Live Sach</span>
+        <span class="eyebrow rr-eyebrow" data-i18n="hero.eyebrow">पधारो म्हारे देश &middot; Jaipur &amp; Rajasthan &middot; Sister Initiative to Live Sach</span>
         <h1 data-i18n="hero.h1">Rang Rajasthani: Knowledge, Enterprise, Governance &amp; Roots.</h1>
+        <p class="rr-cultural-quote"><span>&#10022;</span> <span>माटी की महक, डिजिटल की शक्ति &mdash; बदलाव के चार रंग</span></p>
         <p class="hero__lead" data-i18n-html="hero.intro">
-          <em>Rang Rajasthani</em> means &ldquo;the colors of Rajasthan.&rdquo; We are a community-first social initiative empowering rural youth, local businesses, and citizens across Rajasthan through four connected pillars &mdash; operating alongside our sister news and media agency, <strong>Live Sach</strong>.
+          <em>Rang Rajasthani</em> (<strong>रंग राजस्थानी</strong>) means &ldquo;the colors of Rajasthan.&rdquo; We are a community-first social initiative empowering rural youth, local businesses, and citizens across Rajasthan through four connected pillars &mdash; operating alongside our sister news and media agency, <strong>Live Sach</strong>.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary rr-cta" href="#four-rangs" data-i18n="hero.cta1">Explore the Four Rangs</a>
           <a class="btn btn--outline rr-cta" href="get-involved.html" data-i18n="hero.cta2">Get Involved / Apply</a>
         </div>
         <p class="hero__note" data-i18n="hero.note">
-          Non-political &middot; Community-first &middot; Fast and accessible across Rajasthan&rsquo;s mobile networks.
+          गैर-राजनीतिक &middot; Non-political &middot; Community-first &middot; Fast and accessible across Rajasthan&rsquo;s mobile networks.
         </p>
       </div>
 
@@ -47,8 +55,8 @@
   <section class="section section--surface" id="four-rangs">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow" data-i18n="pillars.eyebrow">One Connected System</span>
-        <h2 data-i18n="pillars.h2">The Four Rang Pillars</h2>
+        <span class="eyebrow" data-i18n="pillars.eyebrow">एक जुड़ी प्रणाली &middot; One Connected System</span>
+        <h2 data-i18n="pillars.h2">The Four Rang Pillars &middot; चार रंग स्तंभ</h2>
         <p data-i18n="pillars.lead">
           Every program at Rang Rajasthani belongs to one of four interconnected colors &mdash; moving youth and communities from learning practical skills, to building livelihoods, understanding civic rights, and sustaining Rajasthan&rsquo;s cultural roots.
         </p>
@@ -60,7 +68,91 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--sand rr-reveal" id="rang-chakra">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="chakra.eyebrow">रंग चक्र &middot; Interactive Rang Explorer</span>
+        <h2 data-i18n="chakra.h2">Discover Your Rang in 10 Seconds &middot; अपना रंग चुनें</h2>
+        <p data-i18n="chakra.lead">
+          Click any petal of the Rang Chakra mandala or pick your role below to see how Rang Rajasthani connects with your journey.
+        </p>
+      </div>
+
+      <div class="rr-chakra">
+        <div class="rr-chakra__wheel-wrap">
+          <svg class="rr-chakra__wheel" viewBox="0 0 320 320" role="group" aria-label="Interactive Four Rang Chakra">
+            <circle cx="160" cy="160" r="150" fill="#FFFDF9" stroke="#DFD0B8" stroke-width="2" stroke-dasharray="5 6"/>
+            <circle cx="160" cy="160" r="142" fill="none" stroke="#D4A36A" stroke-width="1" opacity="0.7"/>
+
+            <!-- Top-Left: Gyaan Rang -->
+            <g class="chakra-petal is-active" data-chakra-select="gyaan-rang" role="button" tabindex="0" aria-label="Gyaan Rang — ज्ञान रंग">
+              <path class="chakra-petal__shape" d="M160 160 L160 22 A138 138 0 0 0 22 160 Z" fill="#C2185B"/>
+              <text x="104" y="102" fill="#FFFFFF" text-anchor="middle" font-family="'Eczar', serif" font-size="19" font-weight="700">ज्ञान रंग</text>
+              <text x="104" y="122" fill="#FCE7F3" text-anchor="middle" font-family="'Noto Sans', sans-serif" font-size="11" font-weight="700">GYAAN</text>
+            </g>
+
+            <!-- Top-Right: Vyapaar Rang -->
+            <g class="chakra-petal" data-chakra-select="vyapaar-rang" role="button" tabindex="0" aria-label="Vyapaar Rang — व्यापार रंग">
+              <path class="chakra-petal__shape" d="M160 160 L298 160 A138 138 0 0 0 160 22 Z" fill="#F59E0B"/>
+              <text x="216" y="102" fill="#221B17" text-anchor="middle" font-family="'Eczar', serif" font-size="19" font-weight="700">व्यापार रंग</text>
+              <text x="216" y="122" fill="#451A03" text-anchor="middle" font-family="'Noto Sans', sans-serif" font-size="11" font-weight="700">VYAPAAR</text>
+            </g>
+
+            <!-- Bottom-Right: Niyam Rang -->
+            <g class="chakra-petal" data-chakra-select="niyam-rang" role="button" tabindex="0" aria-label="Niyam Rang — नियम रंग">
+              <path class="chakra-petal__shape" d="M160 160 L160 298 A138 138 0 0 0 298 160 Z" fill="#173563"/>
+              <text x="216" y="214" fill="#FFFFFF" text-anchor="middle" font-family="'Eczar', serif" font-size="19" font-weight="700">नियम रंग</text>
+              <text x="216" y="234" fill="#DBEAFE" text-anchor="middle" font-family="'Noto Sans', sans-serif" font-size="11" font-weight="700">NIYAM</text>
+            </g>
+
+            <!-- Bottom-Left: Sanskar Rang -->
+            <g class="chakra-petal" data-chakra-select="sanskar-rang" role="button" tabindex="0" aria-label="Sanskar Rang — संस्कार रंग">
+              <path class="chakra-petal__shape" d="M160 160 L22 160 A138 138 0 0 0 160 298 Z" fill="#B8532F"/>
+              <text x="104" y="214" fill="#FFFFFF" text-anchor="middle" font-family="'Eczar', serif" font-size="19" font-weight="700">संस्कार रंग</text>
+              <text x="104" y="234" fill="#FFEDD5" text-anchor="middle" font-family="'Noto Sans', sans-serif" font-size="11" font-weight="700">SANSKAR</text>
+            </g>
+
+            <!-- Center Hub -->
+            <circle cx="160" cy="160" r="46" fill="#FFFDF9" stroke="#D4A36A" stroke-width="3"/>
+            <circle id="chakra-hub-ring" cx="160" cy="160" r="39" fill="none" stroke="#C2185B" stroke-width="3" stroke-dasharray="4 3"/>
+            <text x="160" y="156" fill="#173563" text-anchor="middle" font-family="'Eczar', serif" font-size="16" font-weight="800">रंग चक्र</text>
+            <text x="160" y="175" fill="#5C5046" text-anchor="middle" font-family="'Noto Sans', sans-serif" font-size="10.5" font-weight="700">4 RANGS</text>
+          </svg>
+          <p class="rr-chakra__hint" data-chakra-hint>रंग चक्र पर क्लिक करें &middot; Tap any petal to switch</p>
+        </div>
+
+        <div>
+          <div class="rr-role-tabs" role="tablist" aria-label="Select your role">
+            <button class="rr-role-tab" type="button" role="tab" aria-selected="true" data-chakra-role="gyaan-rang" style="--tab-accent:#C2185B;">Student / छात्र</button>
+            <button class="rr-role-tab" type="button" role="tab" aria-selected="false" data-chakra-role="vyapaar-rang" style="--tab-accent:#F59E0B;">Business &amp; Craft / कारीगर</button>
+            <button class="rr-role-tab" type="button" role="tab" aria-selected="false" data-chakra-role="niyam-rang" style="--tab-accent:#173563;">Citizen / नागरिक</button>
+            <button class="rr-role-tab" type="button" role="tab" aria-selected="false" data-chakra-role="sanskar-rang" style="--tab-accent:#B8532F;">Partner / सहयोगी</button>
+          </div>
+
+          <div class="rr-chakra__panel" id="chakra-panel" aria-live="polite">
+            <div class="rr-chakra__panel-top">
+              <span class="rr-chip" id="chakra-badge" style="--chip:#C2185B;">ज्ञान रंग &middot; Gyaan Rang</span>
+              <span class="field-hint" id="chakra-meaning">The color of knowledge</span>
+            </div>
+            <p class="rr-chakra__motto" id="chakra-motto">हुनर से हौसला — गाँव से डिजिटल दुनिया तक</p>
+            <h3 id="chakra-title">Digital Marketing &amp; Rural Journalism Training</h3>
+            <p id="chakra-desc">Hands-on workshops teaching Rajasthan&rsquo;s students and rural youth writing, reporting, media literacy, and practical digital skills.</p>
+            <ul class="rr-chakra__list" id="chakra-points">
+              <li>Practical reporting &amp; storytelling in Hindi and English</li>
+              <li>Digital marketing basics tailored for local opportunities</li>
+              <li>Direct pathway to join upcoming Rajasthan cohorts</li>
+            </ul>
+            <div class="rr-chakra__actions">
+              <a class="btn btn--primary btn--sm rr-cta" id="chakra-primary-cta" href="get-involved.html?tab=student">Apply as a Student &rarr;</a>
+              <a class="btn btn--outline btn--sm rr-cta" id="chakra-secondary-cta" href="gyaan-rang.html">Explore Pillar Page</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rr-reveal">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow" data-i18n="stats.eyebrow">Owned vs. Combined Ecosystem Reach</span>
@@ -74,7 +166,7 @@
     </div>
   </section>
 
-  <section class="section section--sand">
+  <section class="section section--sand rr-reveal">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow" data-i18n="stories.eyebrow">Stories &amp; Guides by Rang</span>
@@ -84,12 +176,15 @@
         </p>
       </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter initiatives by Rang">
-        <button class="filter-btn is-active" type="button" data-story-filter="all">All Rangs</button>
-        <button class="filter-btn" type="button" data-story-filter="gyaan-rang" data-i18n="rang.gyaan">Gyaan Rang</button>
-        <button class="filter-btn" type="button" data-story-filter="vyapaar-rang" data-i18n="rang.vyapaar">Vyapaar Rang</button>
-        <button class="filter-btn" type="button" data-story-filter="niyam-rang" data-i18n="rang.niyam">Niyam Rang</button>
-        <button class="filter-btn" type="button" data-story-filter="sanskar-rang" data-i18n="rang.sanskar">Sanskar Rang</button>
+      <div class="rr-filter-row">
+        <div class="filter-bar" style="margin-bottom:0;" role="group" aria-label="Filter initiatives by Rang">
+          <button class="filter-btn is-active" type="button" data-story-filter="all" data-i18n="filter.all">All Rangs &middot; सभी रंग</button>
+          <button class="filter-btn" type="button" data-story-filter="gyaan-rang" data-i18n="rang.gyaan">Gyaan Rang</button>
+          <button class="filter-btn" type="button" data-story-filter="vyapaar-rang" data-i18n="rang.vyapaar">Vyapaar Rang</button>
+          <button class="filter-btn" type="button" data-story-filter="niyam-rang" data-i18n="rang.niyam">Niyam Rang</button>
+          <button class="filter-btn" type="button" data-story-filter="sanskar-rang" data-i18n="rang.sanskar">Sanskar Rang</button>
+        </div>
+        <span class="rr-filter-count" data-story-count></span>
       </div>
 
       <div class="grid-2">
@@ -98,47 +193,53 @@
     </div>
   </section>
 
-  <section class="section section--surface rr-gallery" aria-label="Impact gallery">
+  <section class="section section--surface rr-gallery rr-reveal" aria-label="Impact gallery">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow" data-i18n="mosaic.eyebrow">Visual Mosaic</span>
-        <h2 data-i18n="gallery.title">From the Ground</h2>
-        <p data-i18n="mosaic.lead">A glimpse of Jaipur heritage, craft traditions, youth learning, and community culture.</p>
+        <span class="eyebrow" data-i18n="mosaic.eyebrow">दृश्य झलक &middot; Visual Mosaic</span>
+        <h2 data-i18n="gallery.title">From the Ground &middot; ज़मीनी तस्वीरें</h2>
+        <p data-i18n="mosaic.lead">A glimpse of Jaipur heritage, craft traditions, youth learning, and community culture. Tap any frame to inspect.</p>
       </div>
 
       <div class="rr-gallery__grid">
-        <figure class="rr-gallery__item">
+        <figure class="rr-gallery__item" data-gallery-item tabindex="0" role="button">
+          <span class="rr-gallery__zoom" aria-hidden="true">&#128269; View</span>
           <img class="rr-arch" src="assets/img/mosaic-patrika-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Patrika Gate Jaipur">
-          <figcaption>Patrika Gate, Jaipur</figcaption>
+          <figcaption data-i18n="mosaic.item1">Patrika Gate, Jaipur &middot; पत्रिका गेट</figcaption>
         </figure>
-        <figure class="rr-gallery__item">
+        <figure class="rr-gallery__item" data-gallery-item tabindex="0" role="button">
+          <span class="rr-gallery__zoom" aria-hidden="true">&#128269; View</span>
           <img class="rr-arch" src="assets/img/mosaic-gyaan-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Students at a Gyaan Rang digital workshop">
-          <figcaption data-i18n="rang.gyaan">Gyaan Rang &middot; Digital &amp; journalism cohort</figcaption>
+          <figcaption data-i18n="mosaic.item2">Gyaan Rang &middot; Digital &amp; journalism cohort</figcaption>
         </figure>
-        <figure class="rr-gallery__item">
+        <figure class="rr-gallery__item" data-gallery-item tabindex="0" role="button">
+          <span class="rr-gallery__zoom" aria-hidden="true">&#128269; View</span>
           <img class="rr-arch" src="assets/img/mosaic-vyapaar-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Traditional Sanganeri wooden printing blocks in Jaipur">
-          <figcaption data-i18n="rang.vyapaar">Vyapaar Rang &middot; Artisan spotlight</figcaption>
+          <figcaption data-i18n="mosaic.item3">Vyapaar Rang &middot; Sanganeri artisan spotlight</figcaption>
         </figure>
-        <figure class="rr-gallery__item">
+        <figure class="rr-gallery__item" data-gallery-item tabindex="0" role="button">
+          <span class="rr-gallery__zoom" aria-hidden="true">&#128269; View</span>
           <img class="rr-arch" src="assets/img/mosaic-pottery-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Jaipur Blue Pottery vessels">
-          <figcaption>Jaipur Blue Pottery (ODOP)</figcaption>
+          <figcaption data-i18n="mosaic.item4">Jaipur Blue Pottery (ODOP) &middot; ब्लू पॉटरी</figcaption>
         </figure>
-        <figure class="rr-gallery__item">
+        <figure class="rr-gallery__item" data-gallery-item tabindex="0" role="button">
+          <span class="rr-gallery__zoom" aria-hidden="true">&#128269; View</span>
           <img class="rr-arch" src="assets/img/mosaic-niyam-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Rajasthan Vidhan Sabha Jaipur">
-          <figcaption data-i18n="rang.niyam">Niyam Rang &middot; Civic &amp; scheme literacy</figcaption>
+          <figcaption data-i18n="mosaic.item5">Niyam Rang &middot; Civic &amp; scheme literacy</figcaption>
         </figure>
-        <figure class="rr-gallery__item">
+        <figure class="rr-gallery__item" data-gallery-item tabindex="0" role="button">
+          <span class="rr-gallery__zoom" aria-hidden="true">&#128269; View</span>
           <img class="rr-arch" src="assets/img/mosaic-sanskar-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Rajasthani folk musicians in Jaipur">
-          <figcaption data-i18n="rang.sanskar">Sanskar Rang &middot; Living folk culture</figcaption>
+          <figcaption data-i18n="mosaic.item6">Sanskar Rang &middot; Living folk culture</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="section section--sand">
+  <section class="section section--sand rr-reveal">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow" data-i18n="spotlights.eyebrow">In Focus</span>
+        <span class="eyebrow" data-i18n="spotlights.eyebrow">In Focus &middot; विशेष झलक</span>
         <h2 data-i18n="spotlights.h2">Community Spotlights</h2>
         <p data-i18n="spotlights.lead">Youth learners, regional craft producers, and civic explainers across our Four Rangs.</p>
       </div>
@@ -149,11 +250,11 @@
             <img class="rr-arch" src="assets/img/mosaic-gyaan-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Students practicing digital marketing and reporting skills">
           </div>
           <div class="rr-spotlight__body">
-            <span class="rr-chip">Gyaan Rang &middot; Youth Spotlight</span>
-            <h3>Rural Digital &amp; Journalism Cohort</h3>
-            <p class="rr-spotlight__meta">Jaipur &amp; Districts &middot; Practical Training</p>
-            <p>Equipping college and rural youth with hands-on local reporting, writing, media literacy, and digital marketing skills.</p>
-            <a class="rr-cta btn btn--outline btn--sm" href="gyaan-rang.html">Explore Gyaan Rang &rarr;</a>
+            <span class="rr-chip" data-i18n="spotlight.gyaan.chip">Gyaan Rang &middot; ज्ञान रंग &middot; Youth Spotlight</span>
+            <h3 data-i18n="spotlight.gyaan.title">Rural Digital &amp; Journalism Cohort</h3>
+            <p class="rr-spotlight__meta" data-i18n="spotlight.gyaan.meta">Jaipur &amp; Districts &middot; Practical Training</p>
+            <p data-i18n="spotlight.gyaan.desc">Equipping college and rural youth with hands-on local reporting, writing, media literacy, and digital marketing skills.</p>
+            <a class="rr-cta btn btn--outline btn--sm" href="gyaan-rang.html" data-i18n="spotlight.gyaan.cta">Explore Gyaan Rang &rarr;</a>
           </div>
         </article>
 
@@ -162,11 +263,11 @@
             <img class="rr-arch" src="assets/img/mosaic-vyapaar-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Jaipur block-print wooden blocks">
           </div>
           <div class="rr-spotlight__body">
-            <span class="rr-chip">Vyapaar Rang &middot; Artisan Spotlight</span>
-            <h3>Jaipur Craft &amp; MSME Collective</h3>
-            <p class="rr-spotlight__meta">Sanganer &amp; Bagru &middot; District Craft &middot; ODOP</p>
-            <p>Connecting traditional block printers, Blue Pottery artisans, and local vendors with digital storytelling and ODOP schemes.</p>
-            <a class="rr-cta btn btn--outline btn--sm" href="vyapaar-rang.html">Explore Vyapaar Rang &rarr;</a>
+            <span class="rr-chip" data-i18n="spotlight.vyapaar.chip">Vyapaar Rang &middot; व्यापार रंग &middot; Artisan Spotlight</span>
+            <h3 data-i18n="spotlight.vyapaar.title">Jaipur Craft &amp; MSME Collective</h3>
+            <p class="rr-spotlight__meta" data-i18n="spotlight.vyapaar.meta">Sanganer &amp; Bagru &middot; District Craft &middot; ODOP</p>
+            <p data-i18n="spotlight.vyapaar.desc">Connecting traditional block printers, Blue Pottery artisans, and local vendors with digital storytelling and ODOP schemes.</p>
+            <a class="rr-cta btn btn--outline btn--sm" href="vyapaar-rang.html" data-i18n="spotlight.vyapaar.cta">Explore Vyapaar Rang &rarr;</a>
           </div>
         </article>
 
@@ -175,36 +276,36 @@
             <img class="rr-arch" src="assets/img/mosaic-niyam-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="Rajasthan Vidhan Sabha building in Jaipur">
           </div>
           <div class="rr-spotlight__body">
-            <span class="rr-chip">Niyam Rang &middot; Civic Desk</span>
-            <h3>Plain-Language Constitution &amp; Scheme Guides</h3>
-            <p class="rr-spotlight__meta">English &amp; हिन्दी &middot; Non-Partisan</p>
-            <p>Breaking down Fundamental Rights, Panchayati Raj, RTI, Udyam Registration, and Skill portals clearly with official links.</p>
-            <a class="rr-cta btn btn--outline btn--sm" href="resources.html">Read Niyam Guides &rarr;</a>
+            <span class="rr-chip" data-i18n="spotlight.niyam.chip">Niyam Rang &middot; नियम रंग &middot; Civic Desk</span>
+            <h3 data-i18n="spotlight.niyam.title">Plain-Language Constitution &amp; Scheme Guides</h3>
+            <p class="rr-spotlight__meta" data-i18n="spotlight.niyam.meta">English &amp; हिन्दी &middot; Non-Partisan</p>
+            <p data-i18n="spotlight.niyam.desc">Breaking down Fundamental Rights, Panchayati Raj, RTI, Udyam Registration, and Skill portals clearly with official links.</p>
+            <a class="rr-cta btn btn--outline btn--sm" href="resources.html" data-i18n="spotlight.niyam.cta">Read Niyam Guides &rarr;</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section rr-reveal">
     <div class="container grid-2">
       <div class="card card--accent-terracotta">
-        <span class="eyebrow" data-i18n="sister.eyebrow">Sister Initiative</span>
+        <span class="eyebrow" data-i18n="sister.eyebrow">Sister Initiative &middot; सहयोगी पहल</span>
         <h2 data-i18n="sister.h2">Rang Rajasthani &amp; Live Sach</h2>
         <p data-i18n-html="sister.body">
-          <strong>Live Sach</strong> is an independent Hindi news and media agency focused on current affairs and regional reporting since 2020. <strong>Rang Rajasthani</strong> is its separate, community-first social initiative &mdash; dedicated to training youth, spotlighting local businesses, explaining civic rights, and strengthening Rajasthan&rsquo;s cultural institutions.
+          <strong>Live Sach</strong> is an independent Hindi news and media agency focused on current affairs and regional reporting since 2020. <strong>Rang Rajasthani (रंग राजस्थानी)</strong> is its separate, community-first social initiative &mdash; dedicated to training youth, spotlighting local businesses, explaining civic rights, and strengthening Rajasthan&rsquo;s cultural institutions.
         </p>
         <a class="btn btn--outline rr-cta" href="about.html" data-i18n="sister.cta">Read Our Story &amp; Founders</a>
       </div>
 
       <div class="card">
-        <span class="eyebrow" data-i18n="join.eyebrow">Join the Initiative</span>
+        <span class="eyebrow" data-i18n="join.eyebrow">पहल से जुड़ें &middot; Join the Initiative</span>
         <h2 data-i18n="join.h2">Four Ways to Participate</h2>
         <ul class="checklist">
-          <li><strong data-i18n="rang.gyaan">Gyaan Rang</strong>: Digital marketing &amp; journalism training for rural youth.</li>
-          <li><strong data-i18n="rang.vyapaar">Vyapaar Rang</strong>: Local business &amp; MSME spotlights across Rajasthan.</li>
-          <li><strong data-i18n="rang.niyam">Niyam Rang</strong>: Plain-language civic &amp; scheme literacy guides.</li>
-          <li><strong data-i18n="rang.sanskar">Sanskar Rang</strong>: Cultural roots, volunteering &amp; CSR partnerships.</li>
+          <li data-i18n-html="join.item1"><strong>Gyaan Rang (ज्ञान रंग)</strong>: Digital marketing &amp; journalism training for rural youth.</li>
+          <li data-i18n-html="join.item2"><strong>Vyapaar Rang (व्यापार रंग)</strong>: Local business &amp; MSME spotlights across Rajasthan.</li>
+          <li data-i18n-html="join.item3"><strong>Niyam Rang (नियम रंग)</strong>: Plain-language civic &amp; scheme literacy guides.</li>
+          <li data-i18n-html="join.item4"><strong>Sanskar Rang (संस्कार रंग)</strong>: Cultural roots, volunteering &amp; CSR partnerships.</li>
         </ul>
         <a class="btn btn--primary rr-cta" href="get-involved.html" data-i18n="join.cta">Go to Application Forms</a>
       </div>
